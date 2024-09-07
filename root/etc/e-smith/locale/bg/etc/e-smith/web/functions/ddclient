@@ -1,0 +1,278 @@
+<lexicon lang="bg">
+    <entry>
+        <base>FORM_TITLE</base>
+        <trans>Създаване, премахване и промяна на публикация на виртуални домейни</trans>
+    </entry>
+    <entry>
+        <base>FORM_DESCRIPTION</base>
+        <trans>виртуален домейн за публикуване в мрежата.</trans>
+    </entry>
+    <entry>
+        <base>NO_VIRTUAL_DOMAINS</base>
+        <trans>Няма виртуални домейни в системата.</trans>
+    </entry>
+    <entry>
+        <base>CURRENT_LIST_OF_DOMAINS</base>
+        <trans>Текущ списък на виртуални домейни</trans>
+    </entry>
+    <entry>
+        <base>PUBLICATION</base>
+        <trans>публикуване</trans>
+    </entry>
+    <entry>
+        <base>PRIMARY_SITE</base>
+        <trans>основен сайт</trans>
+    </entry>
+    <entry>
+        <base>CONTENT</base>
+        <trans>{$content} инфо слот</trans>
+    </entry>
+    <entry>
+        <base>CREATE_TITLE</base>
+        <trans>Създай нова публикация на виртуален домейн</trans>
+    </entry>
+    <entry>
+        <base>SERVERS_LABEL</base>
+        <trans>къде да публикувам</trans>
+    </entry>
+    <entry>
+        <base>MX</base>
+        <trans>запис MX</trans>
+    </entry>
+    <entry>
+        <base>NAME_LABEL</base>
+        <trans>име за публикуването</trans>
+    </entry>
+    <entry>
+        <base>PASSWORD_LABEL</base>
+        <trans>парола за публикуването</trans>
+    </entry>
+    <entry>
+        <base>CONTENT_FIELD_DESCRIPTION</base>
+        <trans>За уеб сайт можете да изберете основния уеб сайт или всеки инфо слот за съдържание.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_NAME_VALIDATION_ERROR</base>
+        <trans>Грешка: неочакван или липсващ символ в името на домейна {$domainName}. Името на домейна трябва да съдържа една или повече букви, цифри, точки и знаци минус. Новия домейна не бе създаден.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_DESCRIPTION_VALIDATION_ERROR</base>
+        <trans>Грешка: неочакван или липсващ символ в описанието на домейна {$domainName}. Новия домейна не бе създаден.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_IN_USE_ERROR</base>
+        <trans>Грешка: домейнът {$domainName} вече се ползва. Новия домейна не бе създаден.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_DOMAIN_ERROR</base>
+        <trans>Грешка: домейнът {$domainName} е резервиран за предоставяне на сигурен уеб сървър за виртуален домейн {$key}. Не беше създаден нов домейн.</trans>
+    </entry>
+    <entry>
+        <base>SYSTEM_DOMAIN_ERROR</base>
+        <trans>Грешка: домейнът {$domainName} е вашият системен домейн. Не можете да имате виртуален домейн със същото име. Не беше създаден нов домейн.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_SYSTEM_DOMAIN_ERROR</base>
+        <trans>Грешка: домейнът {$domainName} е резервиран за предоставяне на сигурен уеб сървър за системния домейн {$systemDomain}. Не беше създаден нов домейн.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_CREATED</base>
+        <trans>Успешно публикуване на домейн {$domainName} на {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>MODIFY_TITLE</base>
+        <trans>Промяна на виртуален домейн</trans>
+    </entry>
+    <entry>
+        <base>NONEXISTENT_DOMAIN_ERROR</base>
+        <trans>Грешка: Домейн {$domainName} не съществува.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_MODIFIED</base>
+        <trans>Успешно променена публикация на {$domainName} on {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_TITLE</base>
+        <trans>Премахване на публикация на виртуален домейн</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_DESCRIPTION</base>
+        <trans><![CDATA[ <p> Ще премахнете публикация на домейн {$domain} ({$domainDesc}) на {$dns}. </p> <p> <b>Сигурни ли сте че искате да премахнете тази публикация на домейна?</b> </p> ]]></trans>
+    </entry>
+    <entry>
+        <base>ERROR_WHILE_REMOVING_DOMAIN</base>
+        <trans>Грешка: вътрешна грешка при премахване на публикация на {$domain}.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_DELETED</base>
+        <trans>Успешно изтрита публикация на of {$domain} от {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS1</base>
+        <trans>динамични адреси от dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS2</base>
+        <trans>статични адреси от dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS3</base>
+        <trans>потребителски адреси от dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>ZONEDIT</base>
+        <trans>ZoneEdit (zoneedit.com)</trans>
+    </entry>
+    <entry>
+        <base>EASYDNS</base>
+        <trans>EasyDNS (easydns.com)</trans>
+    </entry>
+    <entry>
+        <base>HAMMER</base>
+        <trans>Динамични адреси от Hammernode (hn.org)</trans>
+    </entry>
+    <entry>
+        <base>DSLREPORTS</base>
+        <trans>Наблюдение на динамични хостове от dslreports.com</trans>
+    </entry>
+    <entry>
+        <base>EURODYNDNS</base>
+        <trans>динамични адреси от eurodyndns.org</trans>
+    </entry>
+    <entry>
+        <base>DTDNS</base>
+        <trans>Динамични адреси от DtDNS (www.dtdns.com)</trans>
+    </entry>
+    <entry>
+        <base>LOOPIA</base>
+        <trans>Динамични адреси от Loopia (loopia.se)</trans>
+    </entry>
+    <entry>
+        <base>DNSPARK</base>
+        <trans>Динамични адреси от Dnspark (dnspark.com)</trans>
+    </entry>
+    <entry>
+        <base>DYNHOST</base>
+        <trans>Динамични адреси от DynHost (ovh.com)</trans>
+    </entry>
+	<entry>
+        <base>NOIP</base>
+        <trans>Динамични адреси от NoIP (noip.com)</trans>
+    </entry>
+    <entry>
+        <base>CHANGEIP</base>
+        <trans>Динамични адреси от ChangeIP (changeip.com)</trans>
+    </entry>
+    <entry>
+        <base>NAMECHEAP</base>
+        <trans>Динамични адреси от NAMECHEAP (namecheap.com)</trans>
+    </entry>
+    <entry>
+        <base>SPDNS</base>
+        <trans>динамични адреси от SPDNS (spdns.de)</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS</base>
+        <trans>Потребителски доставчик на динамичен DNS</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_LABEL</base>
+        <trans>Потребителски адрес на сървъра</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_PROTOCOL_LABEL</base>
+        <trans>Потребителски протокол за ddclient</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_DESCRIPTION</base>
+        <trans>Можете да използвате потребителски доставчик на динамичен DNS, ако вашият не е в публикувания списък. Моля, попълнете потребителските полета с съответните стойности</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_VALIDATION_ERROR</base>
+        <trans>Грешка: неочакван или липсващ символ в името на потребителския сървър на домейна {$domainName}. Адресът на сървъра трябва да съдържа една или повече букви, цифри, точки и знаци минус. Промяната не е приложена.</trans>
+    </entry>
+    <entry>
+        <base>ddclient</base>
+        <trans>Динамичен клиент</trans>
+    </entry>
+	<entry>
+    	    <base>DOMAIN_NAME_ALREADY_EXIST</base>
+    	    <trans>Грешка: този домейн "{$domainName}" вече съществува. Моля, изберете друг.</trans>
+	</entry>
+	<entry>
+    	    <base>FREE_FORM_DESCRIPTION</base>
+    	    <trans>Тук можете да създадете всякакво име на домейн за да го публикувате чрез мрежата.</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_SSL</base>
+	    <trans>SSL актуализация</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_DEAMONUPDATE</base>
+	    <trans>Актуализация на Deamon (в секунди)</trans>
+	</entry>
+        <entry>
+            <base>RETRIEVE_URLCHECKIP</base>
+            <trans>URL за външен IP адрес</trans>
+        </entry>
+	<entry>
+	    <base>APPLY</base>
+	    <trans>Запис</trans>
+	</entry>
+        <entry>
+            <base>DOMAIN_NAME_LABEL</base>
+            <trans>Име на домейн</trans>
+        </entry>
+        <entry>
+            <base>DESCRIPTION_LABEL</base>
+            <trans>Описание на домейна</trans>
+        </entry>
+       <entry>
+            <base>SUCCESSFULLY_MODIFIED_RETRIEVE_IP</base>
+            <trans>Успешно променихте настройките за получаване на IP.</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_METHOD</base>
+            <trans>Метод за получаване на нов IP адрес:</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IF</base>
+            <trans>Локален интерфейс за вземане на нов IP адрес, ако сте избрали метод по интерфейс</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_CMD</base>
+            <trans>Команда за изпълнение за вземане на IP адрес, ако сте избрали метод чрез команда</trans>
+        </entry>
+       <entry>
+            <base>SME external Interface</base>
+            <trans>Външен интерфейс на SME</trans>
+        </entry>
+       <entry>
+            <base>SME configuration DB</base>
+            <trans>БД с конфигурация на SME</trans>
+        </entry>
+       <entry>
+            <base>web</base>
+            <trans>Web заявка</trans>
+        </entry>
+       <entry>
+            <base>Interface</base>
+            <trans>IP от интерфейс</trans>
+        </entry>
+       <entry>
+            <base>IP</base>
+            <trans>Ръчни настройки на IP адрес</trans>
+        </entry>
+       <entry>
+            <base>Command</base>
+            <trans>Команда за изпълнение</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IP</base>
+            <trans>IP адрес за ръчно форсиране</trans>
+        </entry>
+
+
+
+
+</lexicon>

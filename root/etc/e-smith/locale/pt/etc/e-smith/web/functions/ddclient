@@ -1,0 +1,278 @@
+<lexicon lang="pt">
+    <entry>
+        <base>FORM_TITLE</base>
+        <trans>Criar, remover ou mudar a publicação de domínios virtuais</trans>
+    </entry>
+    <entry>
+        <base>FORM_DESCRIPTION</base>
+        <trans>domínio virtual para publicação na internet.</trans>
+    </entry>
+    <entry>
+        <base>NO_VIRTUAL_DOMAINS</base>
+        <trans>Não há domínios virtuais no sistema.</trans>
+    </entry>
+    <entry>
+        <base>CURRENT_LIST_OF_DOMAINS</base>
+        <trans>Lista atual de domínios virtuais</trans>
+    </entry>
+    <entry>
+        <base>PUBLICATION</base>
+        <trans>publicação</trans>
+    </entry>
+    <entry>
+        <base>PRIMARY_SITE</base>
+        <trans>site primário</trans>
+    </entry>
+    <entry>
+        <base>CONTENT</base>
+        <trans>compartilhamento {$content}</trans>
+    </entry>
+    <entry>
+        <base>CREATE_TITLE</base>
+        <trans>Criar a publicação de um novo domínio virtual</trans>
+    </entry>
+    <entry>
+        <base>SERVERS_LABEL</base>
+        <trans>onde publicar</trans>
+    </entry>
+    <entry>
+        <base>MX</base>
+        <trans>registro MX</trans>
+    </entry>
+    <entry>
+        <base>NAME_LABEL</base>
+        <trans>login para publicar</trans>
+    </entry>
+    <entry>
+        <base>PASSWORD_LABEL</base>
+        <trans>senha para publicar</trans>
+    </entry>
+    <entry>
+        <base>CONTENT_FIELD_DESCRIPTION</base>
+        <trans>Para o web site, você pode escolher o web site primário ou qualquer compartilhamento como conteúdo.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_NAME_VALIDATION_ERROR</base>
+        <trans>Erro: caracter inesperado ou faltando no nome de domínio {$domainName}. O nome do domínio deve conter uma ou mais letras, números, pontos e sinal de menos. Não criou novo domínio.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_DESCRIPTION_VALIDATION_ERROR</base>
+        <trans>Erro: caracter inesperado ou faltando na descrição do domínio {$domainDesc}. Não criou novo domínio.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_IN_USE_ERROR</base>
+        <trans>Erro: domínio {$domainName} já está em uso. Não criou novo domínio.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_DOMAIN_ERROR</base>
+        <trans>Erro: domínio {$domainName} é reservado para prover um servidor web seguro para o domínio virtual {$key}. Não foi criado o novo domínio.</trans>
+    </entry>
+    <entry>
+        <base>SYSTEM_DOMAIN_ERROR</base>
+        <trans>Erro: domínio {$domainName} é seu nome de sistema do domínio. Você não pode criar um domínio virtual com o mesmo nome. Não foi criado o novo domínio.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_SYSTEM_DOMAIN_ERROR</base>
+        <trans>Erro: domínio {$domainName} é reservado para prover um webserver segura para seu domínio de sistema {$systemDomain}. Não foi criado o novo domínio.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_CREATED</base>
+        <trans>Publicação do domínio {$domainName} em {$dns} ocorreu com sucesso.</trans>
+    </entry>
+    <entry>
+        <base>MODIFY_TITLE</base>
+        <trans>Modificar domínios virtuais</trans>
+    </entry>
+    <entry>
+        <base>NONEXISTENT_DOMAIN_ERROR</base>
+        <trans>Erro: {$domainName} não é um domínio existente.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_MODIFIED</base>
+        <trans>Modificação da publicação do domínio {$domainName} em {$dns} ocorreu com sucesso.</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_TITLE</base>
+        <trans>Remover publicação de domínios virtuais</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_DESCRIPTION</base>
+        <trans><![CDATA[ <p> You are about to remove the publication of domain {$domain} ({$domainDesc}) on {$dns}. </p> <p> <b>Are you sure you wish to remove this domain's publication ?</b> </p> ]]></trans>
+    </entry>
+    <entry>
+        <base>ERROR_WHILE_REMOVING_DOMAIN</base>
+        <trans>Erro: falha interna enquanto removendo a publicação de {$domain}.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_DELETED</base>
+        <trans>Remoção da publicação do domínio {$domainName} em {$dns} ocorreu com sucesso.</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS1</base>
+        <trans>endereço dinâmico no dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS2</base>
+        <trans>endereço estático no dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS3</base>
+        <trans>endereço customizado no dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>ZONEDIT</base>
+        <trans>ZoneEdit (zoneedit.com)</trans>
+    </entry>
+    <entry>
+        <base>EASYDNS</base>
+        <trans>EasyDNS (easydns.com)</trans>
+    </entry>
+    <entry>
+        <base>HAMMER</base>
+        <trans>Hammernode (hn.org) dynamic addresses</trans>
+    </entry>
+    <entry>
+        <base>DSLREPORTS</base>
+        <trans>monitoramento de host dynamico dslreports.com</trans>
+    </entry>
+    <entry>
+        <base>EURODYNDNS</base>
+        <trans>endereço dinâmico eurodyndns.org</trans>
+    </entry>
+    <entry>
+        <base>DTDNS</base>
+        <trans>endereço dinâmico no dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>LOOPIA</base>
+        <trans>Hammernode (hn.org) dynamic addresses</trans>
+    </entry>
+    <entry>
+        <base>DNSPARK</base>
+        <trans>endereço dinâmico no dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>DYNHOST</base>
+        <trans>endereço dinâmico no dyndns.org</trans>
+    </entry>
+	<entry>
+        <base>NOIP</base>
+        <trans>Hammernode (hn.org) dynamic addresses</trans>
+    </entry>
+    <entry>
+        <base>CHANGEIP</base>
+        <trans>Hammernode (hn.org) dynamic addresses</trans>
+    </entry>
+    <entry>
+        <base>NAMECHEAP</base>
+        <trans>Hammernode (hn.org) dynamic addresses</trans>
+    </entry>
+    <entry>
+        <base>SPDNS</base>
+        <trans>endereço dinâmico no dyndns.org</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS</base>
+        <trans>serviço DynDNS customizado</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_LABEL</base>
+        <trans>Endereço do servidor DNS corporativo</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_PROTOCOL_LABEL</base>
+        <trans>Custom ddclient Protocol</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_DESCRIPTION</base>
+        <trans>You can use a custom dynamic dns provider if yours is not in the published list. Please fill the custom fields with the appropriate settings</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_VALIDATION_ERROR</base>
+        <trans>Erro: caracter inesperado ou faltando no nome de domínio {$domainName}. O nome do domínio deve conter uma ou mais letras, números, pontos e sinal de menos. Não criou novo domínio.</trans>
+    </entry>
+    <entry>
+        <base>ddclient</base>
+        <trans>Clientes Dinâmicos</trans>
+    </entry>
+	<entry>
+    	    <base>DOMAIN_NAME_ALREADY_EXIST</base>
+    	    <trans>Erro: domínio {$domainName} já está em uso. Não criou novo domínio.</trans>
+	</entry>
+	<entry>
+    	    <base>FREE_FORM_DESCRIPTION</base>
+    	    <trans>Here you can create any domain name to publish over the net.</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_SSL</base>
+	    <trans>Atualizar</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_DEAMONUPDATE</base>
+	    <trans>Deamon update (seconds)</trans>
+	</entry>
+        <entry>
+            <base>RETRIEVE_URLCHECKIP</base>
+            <trans>Url for the external IP</trans>
+        </entry>
+	<entry>
+	    <base>APPLY</base>
+	    <trans>Salvar</trans>
+	</entry>
+        <entry>
+            <base>DOMAIN_NAME_LABEL</base>
+            <trans>Nome do domínio</trans>
+        </entry>
+        <entry>
+            <base>DESCRIPTION_LABEL</base>
+            <trans>Descrição</trans>
+        </entry>
+       <entry>
+            <base>SUCCESSFULLY_MODIFIED_RETRIEVE_IP</base>
+            <trans>Repositório modificado com sucesso.</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_METHOD</base>
+            <trans>Method to retrieve new IP:</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IF</base>
+            <trans>Local interface to get new IP, if selected interface method</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_CMD</base>
+            <trans>Comand to execute to get IP, if selected comand method</trans>
+        </entry>
+       <entry>
+            <base>SME external Interface</base>
+            <trans>Configuração da Interface Externa</trans>
+        </entry>
+       <entry>
+            <base>SME configuration DB</base>
+            <trans>Ativar as mudanças de configuração</trans>
+        </entry>
+       <entry>
+            <base>web</base>
+            <trans>Servidor web</trans>
+        </entry>
+       <entry>
+            <base>Interface</base>
+            <trans>Interface</trans>
+        </entry>
+       <entry>
+            <base>IP</base>
+            <trans>Configurações de e-mail</trans>
+        </entry>
+       <entry>
+            <base>Command</base>
+            <trans>Linha de Comando</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IP</base>
+            <trans>IP to manually force</trans>
+        </entry>
+
+
+
+
+</lexicon>

@@ -1,0 +1,50 @@
+<div id='customlist'>
+     <h2>
+     %= l 'FREE_FORM_DESCRIPTION'
+     </h2>
+     
+     %= form_for '/ddclient' => (method => 'POST') => begin
+
+   		<table class="sme-border"><tbody>
+		<tr>
+			<th class='sme-border'>
+				%=l 'DOMAIN_NAME_LABEL'
+			</th>
+			<th class='sme-border'>
+				%=l 'DESCRIPTION_LABEL'
+			</th>
+			<th class='sme-border'>
+				%=l 'PUBLICATION'
+			</th>
+			<th class='sme-border' colspan=2>
+				%=l 'ACTION'
+			</th>
+		</tr>
+	    %if (!$emptycust){
+			% foreach my $freeDomain (@$freedomains) {
+			<tr>
+				%= t td => (class => 'sme-border') => $freeDomain->{"Domain"}
+				%= t td => (class => 'sme-border') => $freeDomain->{"Description"}
+				%= t td => (class => 'sme-border') => $freeDomain->{"Publication"}
+				<td class = 'sme-border'>
+					<a href='/smanager/ddclient2?trt=MOD&Domain=<%= $freeDomain->{"Domain"}%>'><%=l 'MODIFY'%></a>
+				</td><td class = 'sme-border'>		
+					<a href='/smanager/ddclient2?trt=DEL&Domain=<%= $freeDomain->{"Domain"}%>'><%=l 'REMOVE'%></a>
+				</td>		
+				</td>		
+			</tr>
+			%} 
+	    %}
+		<tr><td class='sme-border'></td>
+			<td class='sme-border'></td>
+			<td class='sme-border'>&nbsp;</td>
+			<td class='sme-border'>&nbsp;</td>
+			<td class='sme-border'>		
+					<a href="/smanager/ddclient6?trt=NEW"><%=l 'CREATE'%></a>
+			</td>
+		</tr>
+
+		</tbody>
+		</table>
+   % end    
+</div>

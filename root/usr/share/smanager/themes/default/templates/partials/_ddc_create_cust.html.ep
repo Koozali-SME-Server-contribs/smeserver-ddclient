@@ -1,0 +1,65 @@
+<div id='createcustom'>
+     <h2>
+     %= l 'CREATE_DESCRIPTION'
+     </h2><br>
+    % my $btn = l('APPLY');
+    %= form_for '/ddclient7' => (method => 'POST') => begin
+		<span class=label>
+			%=l 'DOMAIN_NAME_LABEL'
+		</span><span class=data>
+			%=text_field 'domainName'
+		</span><br>
+		<span class=label>
+			%=l 'DESCRIPTION_LABEL'
+		</span><span class=data>
+			%=text_field 'desc'
+		</span><br>
+		<span class=label>
+			%=l 'SERVERS_LABEL'
+		</span><span class=data>
+			%=select_field dns=>$dnslabels
+		</span><br>
+<!--
+		<span class=label>
+			%=l 'CUSTOMDNS_LABEL'
+		</span><span class=data>
+			%=text_field  'customdns'
+		</span><br>
+		<span class=label>
+			%=l 'CUSTOM_PROTOCOL_LABEL'
+		</span><span class=data>
+			%=text_field  'customprotocol'
+		</span><br>
+-->
+		<span class=label>
+			%=l 'NAME_LABEL'
+		</span><span class=data>
+			%=text_field  'login'
+		</span><br>
+		<span class=label>
+			%=l 'PASSWORD_LABEL'
+		</span><span class=data>
+			%=password_field 'password',id=>"ddcPass"
+			%=label_for show=>"Show"
+			%=check_box show=>1,onclick=>"showPass()",style=>"vertical-align:middle;"
+			%= javascript begin
+			function showPass() {
+			  var x = document.getElementById("ddcPass");
+			  if (x.type === "password") {
+				x.type = "text";
+			  } else {
+				x.type = "password";
+			  }
+			} 
+			% end
+		</span><br>
+		<span class=label>
+			%=l 'MX'
+		</span><span class=data>
+			%=text_field 'mx'
+		</span><br>	
+		%= submit_button "$btn", class => 'action'
+	% end    
+</div>
+
+ 

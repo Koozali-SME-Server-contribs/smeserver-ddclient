@@ -1,0 +1,13 @@
+
+# [ -x /etc/ppp/ddclient_ip-up.local ] && /etc/ppp/ddclient_ip-up.local "$@"
+# [ -x /etc/rc.d/init.d/ddclient ] && /etc/rc.d/init.d/ddclient restart
+{
+#$debug   = (($ddclient{'debug'}   eq 'enabled') ? "debug"   : "nodebug");
+#$verbose = (($ddclient{'verbose'} eq 'enabled') ? "verbose" : "noverbose");
+#$quiet   = (($ddclient{'quiet'}   eq 'enabled') ? "quiet"   : "noquiet");
+#$syslog  = (($ddclient{'syslog'}  eq "enabled") ? "syslog"  : "nosyslog");
+$OUT= "/usr/bin/systemctl reload-or-restart ddclient" if  ( ($ddclient{status}||"disabled") eq "enabled" );
+#$OUT .= "\/usr\/sbin\/ddclient -file \/etc\/ddclient\/ddclient.conf -$debug -$verbose -$quiet -$syslog -pid \/var\/run\/ddclient\/ddclient.pid";
+$OUT .= "\n";
+}
+

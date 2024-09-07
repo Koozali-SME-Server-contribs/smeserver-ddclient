@@ -1,0 +1,278 @@
+<lexicon lang="nb">
+    <entry>
+        <base>FORM_TITLE</base>
+        <trans>Opprette, fjerne eller endre på publisering av virtuelle domener</trans>
+    </entry>
+    <entry>
+        <base>FORM_DESCRIPTION</base>
+        <trans>Virtuelt domene for publisering på nettet.</trans>
+    </entry>
+    <entry>
+        <base>NO_VIRTUAL_DOMAINS</base>
+        <trans>Det er ingen virtuelle domener på serveren.</trans>
+    </entry>
+    <entry>
+        <base>CURRENT_LIST_OF_DOMAINS</base>
+        <trans>Aktuell liste over virtuelle domener</trans>
+    </entry>
+    <entry>
+        <base>PUBLICATION</base>
+        <trans>Publisering</trans>
+    </entry>
+    <entry>
+        <base>PRIMARY_SITE</base>
+        <trans>hoved nettsted</trans>
+    </entry>
+    <entry>
+        <base>CONTENT</base>
+        <trans>{$content} i-bay</trans>
+    </entry>
+    <entry>
+        <base>CREATE_TITLE</base>
+        <trans>Opprette en ny publisering av et virtuelt domene</trans>
+    </entry>
+    <entry>
+        <base>SERVERS_LABEL</base>
+        <trans>Plassering av publisering</trans>
+    </entry>
+    <entry>
+        <base>MX</base>
+        <trans>Record MX</trans>
+    </entry>
+    <entry>
+        <base>NAME_LABEL</base>
+        <trans>Login for publisering</trans>
+    </entry>
+    <entry>
+        <base>PASSWORD_LABEL</base>
+        <trans>Passord for publisering</trans>
+    </entry>
+    <entry>
+        <base>CONTENT_FIELD_DESCRIPTION</base>
+        <trans>For nettstedet kan du velge å bruke hovedsiden eller en annen i-bay som innhold.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_NAME_VALIDATION_ERROR</base>
+        <trans>Feil: uventede eller manglende tegn i domenenavnet {$domainName}. Domenenavnet skal inneholde en eller flere bokstaver, tall, punktum, og minustegn. Domenet er ikke opprettet.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_DESCRIPTION_VALIDATION_ERROR</base>
+        <trans>Feil: uventede eller manglene tegn i domenebeskrivelsen {$domainDesc}. Domenet er ikke opprettet.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_IN_USE_ERROR</base>
+        <trans>Feil: domenet {$domainName} er allerede i bruk. Domenet er ikke opprettet.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_DOMAIN_ERROR</base>
+        <trans>Feil: domene {$domainName} er reservert til en sikker webserver for det virtuelle domene navn {$key}. Domenet ble ikke opprettet.</trans>
+    </entry>
+    <entry>
+        <base>SYSTEM_DOMAIN_ERROR</base>
+        <trans>Feil: domenet {$domainName} er ditt systems domene navn. Du kan ikke ha et virtuelt domene med det samme navnet. Domenet ble ikke opprettet.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_SYSTEM_DOMAIN_ERROR</base>
+        <trans>Feil: Domenenavn {$domainName} er reservert til ett sikkert nettsted for dit systems domenenavn {$systemDomain}. Domenet blev ikke opprettet.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_CREATED</base>
+        <trans>Domene navnet {$domainName} er publisert på {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>MODIFY_TITLE</base>
+        <trans>Redigert virtuelt domene</trans>
+    </entry>
+    <entry>
+        <base>NONEXISTENT_DOMAIN_ERROR</base>
+        <trans>Feil: {$domainName} eksisterer ikke.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_MODIFIED</base>
+        <trans>Suksess med oppdateringen av {$domainName} på {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_TITLE</base>
+        <trans>Fjerne publisering av virtuelt domene</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_DESCRIPTION</base>
+        <trans><![CDATA[ <p> Du er i ferd med å fjerne publiseringen av domene {$domain} ({$domainDesc}) på {$dns}. </p> <p> <b>Er du sikker på at du vil fjerne publiseringen av dette domenet?</b> </p> ]]></trans>
+    </entry>
+    <entry>
+        <base>ERROR_WHILE_REMOVING_DOMAIN</base>
+        <trans>Feil: intern feil under fjerning av publisering av {$domain}.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_DELETED</base>
+        <trans>Suksess med fjerning av publisering av {$domain} på {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS1</base>
+        <trans>dyndns.org dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS2</base>
+        <trans>dyndns.org statiske adresser</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS3</base>
+        <trans>dyndns.org valgte adresser</trans>
+    </entry>
+    <entry>
+        <base>ZONEDIT</base>
+        <trans>ZoneEdit (zoneedit.com)</trans>
+    </entry>
+    <entry>
+        <base>EASYDNS</base>
+        <trans>EasyDNS (easydns.com)</trans>
+    </entry>
+    <entry>
+        <base>HAMMER</base>
+        <trans>Hammernode (hn.org) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>DSLREPORTS</base>
+        <trans>dslreports.com dynamisk vertsovervåkning</trans>
+    </entry>
+    <entry>
+        <base>EURODYNDNS</base>
+        <trans>eurodyndns.org dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>DTDNS</base>
+        <trans>DtDNS (www.dtdns.com) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>LOOPIA</base>
+        <trans>Loopia (loopia.se) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>DNSPARK</base>
+        <trans>Dnspark (dnspark.com) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>DYNHOST</base>
+        <trans>DynHost (ovh.com) dynamiske adresser</trans>
+    </entry>
+	<entry>
+        <base>NOIP</base>
+        <trans>NoIP (noip.com) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>CHANGEIP</base>
+        <trans>ChangeIP (changeip.com) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>NAMECHEAP</base>
+        <trans>NAMECHEAP (namecheap.com) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>SPDNS</base>
+        <trans>SPDNS (spdns.de) dynamiske adresser</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS</base>
+        <trans>Selvvalgt DynDNS service</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_LABEL</base>
+        <trans>Selvvalgt DNS-server-adresse</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_PROTOCOL_LABEL</base>
+        <trans>Selvvalgt ddclient Protokol</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_DESCRIPTION</base>
+        <trans>Du kan bruke en selvvalgt dynamisk dns tilbyder hvis din ikke er på den publiserte lista. Fyll ut de relevante felter med de nødvendige innstillinger</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_VALIDATION_ERROR</base>
+        <trans>Feil: uventede eller manglende tegn i domenenavnet {$domainName}. Domenenavnet skal inneholde en eller flere bokstaver, tall, punktum, og minustegn. Domenet er ikke opprettet.</trans>
+    </entry>
+    <entry>
+        <base>ddclient</base>
+        <trans>Dynamiske klienter</trans>
+    </entry>
+	<entry>
+    	    <base>DOMAIN_NAME_ALREADY_EXIST</base>
+    	    <trans>Feil: domenet "{$domainName}" er allerede i bruk. Domenet er ikke opprettet.</trans>
+	</entry>
+	<entry>
+    	    <base>FREE_FORM_DESCRIPTION</base>
+    	    <trans>Her kan du opprette ethvert domene til publisering på nettet.</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_SSL</base>
+	    <trans>SSL oppdater</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_DEAMONUPDATE</base>
+	    <trans>Demon oppdateringsfrekvens (sekunder)</trans>
+	</entry>
+        <entry>
+            <base>RETRIEVE_URLCHECKIP</base>
+            <trans>Url for den eksterne IP</trans>
+        </entry>
+	<entry>
+	    <base>APPLY</base>
+	    <trans>Lagre</trans>
+	</entry>
+        <entry>
+            <base>DOMAIN_NAME_LABEL</base>
+            <trans>Domenenavn</trans>
+        </entry>
+        <entry>
+            <base>DESCRIPTION_LABEL</base>
+            <trans>Domene navn beskrivelse</trans>
+        </entry>
+       <entry>
+            <base>SUCCESSFULLY_MODIFIED_RETRIEVE_IP</base>
+            <trans>Redigering av mottatt IP er gjennomført med suksess.</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_METHOD</base>
+            <trans>Metode for å motta ny IP:</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IF</base>
+            <trans>Lokalt grensesnitt for å hente ny IP, dersom grensesnitt metode er selektert</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_CMD</base>
+            <trans>Kommando for å hente IP, dersom kommando metode er angitt</trans>
+        </entry>
+       <entry>
+            <base>SME external Interface</base>
+            <trans>SME eksternt grensesnitt</trans>
+        </entry>
+       <entry>
+            <base>SME configuration DB</base>
+            <trans>SME konfigurasjons DB</trans>
+        </entry>
+       <entry>
+            <base>web</base>
+            <trans>Web forespørsmål</trans>
+        </entry>
+       <entry>
+            <base>Interface</base>
+            <trans>IP fra grensesnitt</trans>
+        </entry>
+       <entry>
+            <base>IP</base>
+            <trans>Manuell IP konfigurasjon</trans>
+        </entry>
+       <entry>
+            <base>Command</base>
+            <trans>Kommando for eksekvering</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IP</base>
+            <trans>IP for manuell oppdatering</trans>
+        </entry>
+
+
+
+
+</lexicon>

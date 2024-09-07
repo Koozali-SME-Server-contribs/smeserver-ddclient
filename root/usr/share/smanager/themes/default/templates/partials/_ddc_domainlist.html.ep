@@ -1,0 +1,52 @@
+<div id='Domainslist'>
+     <h2>
+     %= l 'FORM_DESCRIPTION'
+     </h2>
+     %= form_for '/ddclient' => (method => 'POST') => begin
+
+    %	if ($emptydom){
+            <br><h2>
+			%=l 'NO_VIRTUAL_DomainS'
+			<h2>
+    %	} else {
+   		<table class="sme-border"><thead>
+		<tr>
+			<th class='sme-border'>
+				%=l 'DOMAIN_NAME_LABEL'
+			</th>
+			<th class='sme-border'>
+				%=l 'DESCRIPTION_LABEL'
+			</th>
+			<th class='sme-border'>
+				%=l('CONTENT',"")
+			</th>
+			<th class='sme-border'>
+				%=l 'PUBLICATION'
+			</th>
+
+			<th class='sme-border' colspan=2>
+				%=l 'ACTION'
+			</th>
+		</tr>
+		</thead><tbody>
+        % foreach my $Domain (@$domains) {
+        <tr>
+			%= t td => (class => 'sme-border') => $Domain->{"Domain"}
+			%= t td => (class => 'sme-border') => $Domain->{"Description"}
+			%= t td => (class => 'sme-border') => $Domain->{"Content"}
+			%= t td => (class => 'sme-border') => $Domain->{"Publication"}
+			<td class = 'sme-border'>
+				<a href="/smanager/ddclient1?trt=MOD&Domain=<%= $Domain->{"Domain"}%>"><%=l 'MODIFY'%></a>
+			</td>
+			% if ($Domain->{"Publication"} ne ""){
+				<td class = 'sme-border'>	
+					<a href="/smanager/ddclient1?trt=DEL&Domain=<%= $Domain->{"Domain"}%>"><%=l 'REMOVE'%></a>
+				</td>		
+			% }
+		</tr>
+		%} 
+		</tbody>
+		</table>
+   %}
+   % end    
+</div>

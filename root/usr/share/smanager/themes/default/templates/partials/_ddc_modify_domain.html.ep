@@ -1,0 +1,108 @@
+<div id='modifydomain'>
+  <script>
+    window.onload = function() {
+      SelectInput();
+    };
+  </script>
+     <h2>
+     %= l 'MODIFY_DESCRIPTION'
+     </h2><br>
+    % my $btn = l('APPLY');
+    %= form_for '/ddclient8' => (method => 'POST') => begin
+		<span class=label>
+			%=l 'DOMAIN_NAME_LABEL'
+		</span><span class=data>
+	        %= hidden_field domainName => $ddc_datas->{"Domain_details"}->{"Domain"}
+			%= $ddc_datas->{"Domain_details"}->{"Domain"}
+		</span><br><br>
+		
+		<span class=label>
+			%=l 'DESCRIPTION_LABEL'
+		</span><span class=data>
+			%= $ddc_datas->{"Domain_details"}->{"Description"}
+		</span><br><br>
+		
+		% if ($ddc_datas->{"Domain_details"}->{"Content"} ne ""){
+		<span class=label>
+			%= $ddc_datas->{"Domain_details"}->{"Content"}
+		</span><span class=data>
+			%= $ddc_datas->{"Domain_details"}->{"Content"}
+		</span><br><br>
+		% }
+		
+		<span class=label>
+			%=l 'SERVERS_LABEL'
+		</span><span class=data>
+		    % param dns=>$ddc_datas->{"Domain_details"}->{"dns"};
+			%=select_field dns=>$dnslabels,id=>"dns",onchange=>"SelectInput()",onload=>"SelectInput()"
+			%= javascript begin
+			function SelectInput() {
+			  var method = document.querySelector("#dns");
+			  const types=['custom'];
+			  types.forEach((type)=>{
+				  var service = document.querySelector(`.${type}`);
+				  if (service != null) {
+					  if (method.value == type) {
+						 service.style.display  = 'block';
+					  } else {
+						 service.style.display  = 'none';
+					  }
+				  }
+		      })
+			}
+		 %end 
+		</span><br>
+
+        %# Dependant on the custom choice from above       
+		<div class=custom>
+		<span class=label custom>
+			%=l 'CUSTOMDNS_LABEL'
+		</span><span class=data custom>
+		    % param customdns=>$ddc_datas->{"Domain_details"}->{"customdns"};
+			%=text_field  'customdns'
+		</span><br>
+		<span class=label custom>
+			%=l 'CUSTOM_PROTOCOL_LABEL'
+		</span><span class=data custom>
+		    % param customprotocol=>$ddc_datas->{"Domain_details"}->{"customprotocol"};
+			%=text_field  'customprotocol'
+		</span><br>
+		</div>
+
+		<span class=label>
+			%=l 'NAME_LABEL'
+		</span><span class=data>
+		    % param login=>$ddc_datas->{"Domain_details"}->{"login"};
+			%=text_field  'login'
+		</span><br>
+		<span class=label>
+			%=l 'PASSWORD_LABEL'
+		</span><span class=data>
+		    % param password=>$ddc_datas->{"Domain_details"}->{"password"};
+			%=password_field 'password',id=>"ddcPass",value=>$ddc_datas->{"Domain_details"}->{"password"}
+			%=label_for show=>"Show"
+			%=check_box show=>1,onclick=>"showPass()",style=>"vertical-align:middle;"
+			%= javascript begin
+			function showPass() {
+			  var x = document.getElementById("ddcPass");
+			  if (x.type === "password") {
+				x.type = "text";
+			  } else {
+				x.type = "password";
+			  }
+			} 
+			% end
+		</span><br>
+		<span class=label>
+			%=l 'MX'
+		</span><span class=data>
+		    % param mx=>$ddc_datas->{"Domain_details"}->{"mx"};
+			%=text_field 'mx'
+		</span><br>	
+		%= hidden_field trt=>"MOD"
+		%= hidden_field Route=>$c->current_route
+		%= submit_button "$btn", class => 'action'
+	% end    
+</div>
+
+ 

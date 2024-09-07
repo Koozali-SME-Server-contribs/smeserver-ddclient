@@ -1,0 +1,278 @@
+<lexicon lang="sv">
+    <entry>
+        <base>FORM_TITLE</base>
+        <trans>Skapa, radera eller ändra publiceringen av viruella domäner</trans>
+    </entry>
+    <entry>
+        <base>FORM_DESCRIPTION</base>
+        <trans>virtuell domän för publicering på Internet.</trans>
+    </entry>
+    <entry>
+        <base>NO_VIRTUAL_DOMAINS</base>
+        <trans>Det finns inga virtuella domäner på systemet.</trans>
+    </entry>
+    <entry>
+        <base>CURRENT_LIST_OF_DOMAINS</base>
+        <trans>Uppdaterad lista över viruella domäner</trans>
+    </entry>
+    <entry>
+        <base>PUBLICATION</base>
+        <trans>publicering</trans>
+    </entry>
+    <entry>
+        <base>PRIMARY_SITE</base>
+        <trans>primär plats</trans>
+    </entry>
+    <entry>
+        <base>CONTENT</base>
+        <trans>{$content} i-bay</trans>
+    </entry>
+    <entry>
+        <base>CREATE_TITLE</base>
+        <trans>Skapa en ny publicering av en viruell domän</trans>
+    </entry>
+    <entry>
+        <base>SERVERS_LABEL</base>
+        <trans>var den publiceras</trans>
+    </entry>
+    <entry>
+        <base>MX</base>
+        <trans>MX post</trans>
+    </entry>
+    <entry>
+        <base>NAME_LABEL</base>
+        <trans>inloggning för publicering</trans>
+    </entry>
+    <entry>
+        <base>PASSWORD_LABEL</base>
+        <trans>lösenord för publicering</trans>
+    </entry>
+    <entry>
+        <base>CONTENT_FIELD_DESCRIPTION</base>
+        <trans>Som webbplats kan du välja den primära webbplatsen eller valfri i-bay för innehåll.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_NAME_VALIDATION_ERROR</base>
+        <trans>Fel: Ogiltigt eller saknat tecken i domännamnet {$domainName}. Domännamnet måste innehålla en eller flera bokstäver, siffror, punkter eller minustecken. Skapade inte en ny domän.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_DESCRIPTION_VALIDATION_ERROR</base>
+        <trans>Fel: Ogiltigt eller saknat tecken i domänbeskrivningen {$domainDesc}. Skapade inte en ny domän.</trans>
+    </entry>
+    <entry>
+        <base>DOMAIN_IN_USE_ERROR</base>
+        <trans>Fel: Domänen {$domainName} används redan. Skapade inte en ny domän.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_DOMAIN_ERROR</base>
+        <trans>Fel: Domänen {$domainName} är reserverad för att ge en säker webbserver för den virtuella domänen {$key}. Skapade inte en ny domän.</trans>
+    </entry>
+    <entry>
+        <base>SYSTEM_DOMAIN_ERROR</base>
+        <trans>Fel: Domänen {$domainName} är ditt systems domännamn. Du kan inte ha en virtuell domän med samma namn. Skapade inte en ny domän.</trans>
+    </entry>
+    <entry>
+        <base>RESERVED_SECURE_SYSTEM_DOMAIN_ERROR</base>
+        <trans>Fel: Domänen {$domainName} är reserverad för att ge en säker webbserver för ditt systems domännamn {$systemDomain}. Skapade inte en ny domän.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_CREATED</base>
+        <trans>Publicerade domän {$domainName} på {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>MODIFY_TITLE</base>
+        <trans>Ändra viruell domän</trans>
+    </entry>
+    <entry>
+        <base>NONEXISTENT_DOMAIN_ERROR</base>
+        <trans>Fel: {$domainName} är inte en existerande domän.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_MODIFIED</base>
+        <trans>Ändrade publicerad {$domainName} på {$dns}.</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_TITLE</base>
+        <trans>Ta bort publicering av viruell domän</trans>
+    </entry>
+    <entry>
+        <base>REMOVE_DESCRIPTION</base>
+        <trans><![CDATA[ <p> You are about to remove the publication of domain {$domain} ({$domainDesc}) on {$dns}. </p> <p> <b>Are you sure you wish to remove this domain's publication ?</b> </p> ]]></trans>
+    </entry>
+    <entry>
+        <base>ERROR_WHILE_REMOVING_DOMAIN</base>
+        <trans>Fel: Internt fel vid bortagning av publiceringen av {$domain}.</trans>
+    </entry>
+    <entry>
+        <base>SUCCESSFULLY_DELETED</base>
+        <trans>Raderade publiceringen av {$domain} på{$dns}.</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS1</base>
+        <trans>dyndns.org dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS2</base>
+        <trans>dyndns.org statisk adress</trans>
+    </entry>
+    <entry>
+        <base>DYNDNS3</base>
+        <trans>dyndns.org egen adress</trans>
+    </entry>
+    <entry>
+        <base>ZONEDIT</base>
+        <trans>ZoneEdit (zoneedit.com)</trans>
+    </entry>
+    <entry>
+        <base>EASYDNS</base>
+        <trans>EasyDNS (easydns.com)</trans>
+    </entry>
+    <entry>
+        <base>HAMMER</base>
+        <trans>Hammernode (hn.org) dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>DSLREPORTS</base>
+        <trans>dslreports.com dynamisk-värdkontroll</trans>
+    </entry>
+    <entry>
+        <base>EURODYNDNS</base>
+        <trans>eurodyndns.org dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>DTDNS</base>
+        <trans>dyndns.org dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>LOOPIA</base>
+        <trans>Hammernode (hn.org) dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>DNSPARK</base>
+        <trans>dyndns.org dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>DYNHOST</base>
+        <trans>dyndns.org dynamisk adress</trans>
+    </entry>
+	<entry>
+        <base>NOIP</base>
+        <trans>Hammernode (hn.org) dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>CHANGEIP</base>
+        <trans>Hammernode (hn.org) dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>NAMECHEAP</base>
+        <trans>Hammernode (hn.org) dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>SPDNS</base>
+        <trans>dyndns.org dynamisk adress</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS</base>
+        <trans>alternativ DynDNS service</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_LABEL</base>
+        <trans>Om du har en annan DNS server i ditt nät, ange den här</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_PROTOCOL_LABEL</base>
+        <trans>Custom ddclient Protocol</trans>
+    </entry>
+    <entry>
+        <base>CUSTOM_DESCRIPTION</base>
+        <trans>You can use a custom dynamic dns provider if yours is not in the published list. Please fill the custom fields with the appropriate settings</trans>
+    </entry>
+    <entry>
+        <base>CUSTOMDNS_VALIDATION_ERROR</base>
+        <trans>Fel: Ogiltigt eller saknat tecken i domännamnet {$domainName}. Domännamnet måste innehålla en eller flera bokstäver, siffror, punkter eller minustecken. Skapade inte en ny domän.</trans>
+    </entry>
+    <entry>
+        <base>ddclient</base>
+        <trans>Dynamiska klienter</trans>
+    </entry>
+	<entry>
+    	    <base>DOMAIN_NAME_ALREADY_EXIST</base>
+    	    <trans>Fel: Domänen {$domainName} används redan. Skapade inte en ny domän.</trans>
+	</entry>
+	<entry>
+    	    <base>FREE_FORM_DESCRIPTION</base>
+    	    <trans>Here you can create any domain name to publish over the net.</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_SSL</base>
+	    <trans>CRL uppdatering URL</trans>
+	</entry>
+	<entry>
+	    <base>RETRIEVE_DEAMONUPDATE</base>
+	    <trans>Deamon update (seconds)</trans>
+	</entry>
+        <entry>
+            <base>RETRIEVE_URLCHECKIP</base>
+            <trans>Url for the external IP</trans>
+        </entry>
+	<entry>
+	    <base>APPLY</base>
+	    <trans>Spara</trans>
+	</entry>
+        <entry>
+            <base>DOMAIN_NAME_LABEL</base>
+            <trans>Domännamn</trans>
+        </entry>
+        <entry>
+            <base>DESCRIPTION_LABEL</base>
+            <trans>Beskrivning</trans>
+        </entry>
+       <entry>
+            <base>SUCCESSFULLY_MODIFIED_RETRIEVE_IP</base>
+            <trans>Enhetsbokstäverna ändrade</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_METHOD</base>
+            <trans>Method to retrieve new IP:</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IF</base>
+            <trans>Local interface to get new IP, if selected interface method</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_CMD</base>
+            <trans>Comand to execute to get IP, if selected comand method</trans>
+        </entry>
+       <entry>
+            <base>SME external Interface</base>
+            <trans>Extern interfacekonfiguration</trans>
+        </entry>
+       <entry>
+            <base>SME configuration DB</base>
+            <trans>Tjänstekonfiguration</trans>
+        </entry>
+       <entry>
+            <base>web</base>
+            <trans>Webb-server</trans>
+        </entry>
+       <entry>
+            <base>Interface</base>
+            <trans>Interface</trans>
+        </entry>
+       <entry>
+            <base>IP</base>
+            <trans>E-postinställningar</trans>
+        </entry>
+       <entry>
+            <base>Command</base>
+            <trans>Kommandorad</trans>
+        </entry>
+       <entry>
+            <base>RETRIEVE_IP</base>
+            <trans>IP to manually force</trans>
+        </entry>
+
+
+
+
+</lexicon>

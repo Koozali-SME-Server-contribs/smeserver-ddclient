@@ -1,0 +1,14 @@
+<div id='del'>
+    % my $btn = l('REMOVE');
+		%= form_for '/ddclient4' => (method => 'POST') => begin
+        <p>
+		%= $c->render_to_string(inline =>l("REMOVE_DESCRIPTION",$ddc_datas->{"Domain_details"}->{"Domain"},$ddc_datas->{"Domain_details"}->{"Description"},$c->l($ddc_datas->{"Domain_details"}->{"Publication"})))
+		</p>
+		% param Domain=>$ddc_datas->{"Domain_details"}->{"Domain"};
+		%= hidden_field Domain=>$ddc_datas->{"Domain_details"}->{"Domain"}
+		%= hidden_field Route=>$c->current_route
+		%= hidden_field dns=>$ddc_datas->{"Domain_details"}->{"dns"}
+		%= hidden_field trt=>"DEL"
+		%= submit_button "$btn", class => 'action'
+   % end    
+</div>
