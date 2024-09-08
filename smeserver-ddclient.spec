@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 1.3.0
-%define release 35
+%define release 36
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -15,16 +15,19 @@ Group: SMEserver/addon
 Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
-BuildRequires: e-smith-devtools
+BuildRequires: smeserver-devtools
 Obsoletes: sme7-ddclient
 BuildArchitectures: noarch
-Requires: e-smith-release >= 10.0
+Requires: smeserver-release >= 10.0
 #Requires: smeserver-manager >= 0.1.0-24
 Requires: ddclient >= 3.11.1
-Requires: e-smith-formmagick
+Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 1.3.0-36.sme
+- Fix e-smith references in smeserver-ddclient [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 1.3.0-35.sme
 - Roll up patches and move to git repo [SME: 12338]
 
