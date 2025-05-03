@@ -3,8 +3,8 @@
 # Name: Stephen Noble
 
 %define name smeserver-ddclient
-%define version 1.3.0
-%define release 36
+%define version 11.0.0
+%define release 1
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,10 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Sat May 03 2025 Brian Read <brianr@koozali.org> 11.0.0-1.sme
+- Take out restart for createlinks for bootstrap-console-save [SME: 12998]
+- and update version 
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 1.3.0-36.sme
 - Fix e-smith references in smeserver-ddclient [SME: 12732]
 

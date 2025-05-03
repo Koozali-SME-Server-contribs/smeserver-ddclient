@@ -46,7 +46,7 @@ $event = 'domain-modify';
  templates2events("/etc/ddclient/ddclient.conf", $event);
 
 $event = 'bootstrap-console-save';
- safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/ddclient");
+ #safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/ddclient"); # Not allowed as creates a systemd loop!
  templates2events("/etc/ddclient/ddclient.conf", $event);
 
 $event = 'console-save';
