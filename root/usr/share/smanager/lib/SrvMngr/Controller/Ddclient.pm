@@ -322,9 +322,9 @@ sub do_display {
         domains      => \@domains,
         freedomains  => \@FreeDomains,
         methodlabels => $Labels,
-        dnslabels 	 => get_dns_labels($c),
-        devices  	 => get_devices_names($c),
-        webservices  => get_web_services_names($c),
+        dnslabels 	 => ddclient_protocol_options($c),
+        devices  	 => ddclient_device_options($c),
+        webservices  => ddclient_web_services_options($c),
         emptydom     => $emptydom,
         emptycust    => $emptycust
     );
@@ -1011,5 +1011,50 @@ sub performDeleteCustom {
     system( "/sbin/e-smith/signal-event", "domain-delete" );
     return "ok";
 }
+
+#Routines to extract protocols, services and devices from ddclient and present them for select options
+sub ddclient_web_services_options {
+    my $output = qx(ddclient -list-web-services 2>/dev/null);
+    my @options;
+
+    for my $line (split /\n/, $output) {
+        next unless $line =~ /^(\S+)\s+(\S+)/;
+        my ($service, $url) = ($1, $2);
+        # You can use the service name as both label and value, or include the URL in the label for clarity
+        push @options, [ "$service ($url)", $service ];
+    }
+
+    return \@options;
+}
+
+sub ddclient_protocol_options {
+    my $output = qx(ddclient -list-protocols 2>/dev/null);
+    my @options;
+
+    for my $line (split /\n/, $output) {
+        $line =~ s/^\s+|\s+$//g;  # Trim whitespace
+        next unless $line;        # Skip empty lines
+        push @options, [ $line, $line ];  # [label, value]
+    }
+
+    return \@options;
+}
+
+sub ddclient_device_options {
+    my $output = qx(ddclient -list-devices 2>/dev/null);
+    my @options;
+
+    for my $line (split /\n/, $output) {
+        $line =~ s/^\s+|\s+$//g;  # Trim whitespace
+        next unless $line;        # Skip empty lines
+        my ($id, $name) = split(/\s+/, $line, 2);
+        next unless $id && $name;
+        push @options, [ $name, $id ];  # [label, value]
+    }
+
+    return \@options;
+}
+
+
 
 1;

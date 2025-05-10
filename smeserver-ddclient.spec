@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.0.0
-%define release 1
+%define release 2
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,9 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Sat May 10 2025 Brian Read <brianr@koozali.org> 11.0.0-2.sme
+- correct $config (remove $) and get protocols, services and devices by interrogating ddclient [SME: 13001]
+
 * Sat May 03 2025 Brian Read <brianr@koozali.org> 11.0.0-1.sme
 - Take out restart for createlinks for bootstrap-console-save [SME: 12998]
 - and update version 
