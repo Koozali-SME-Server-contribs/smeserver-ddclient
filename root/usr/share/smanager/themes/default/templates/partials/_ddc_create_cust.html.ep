@@ -39,19 +39,7 @@
 		<span class=label>
 			%=l 'PASSWORD_LABEL'
 		</span><span class=data>
-			%=password_field 'password',id=>"ddcPass"
-			%=label_for show=>"Show"
-			%=check_box show=>1,onclick=>"showPass()",style=>"vertical-align:middle;"
-			%= javascript begin
-			function showPass() {
-			  var x = document.getElementById("ddcPass");
-			  if (x.type === "password") {
-				x.type = "text";
-			  } else {
-				x.type = "password";
-			  }
-			} 
-			% end
+			%=password_field 'password',id=>"ddcPass", class=>'sme-password'
 		</span><br>
 		<span class=label>
 			%=l 'MX'
@@ -61,5 +49,3 @@
 		%= submit_button "$btn", class => 'action'
 	% end    
 </div>
-
- 

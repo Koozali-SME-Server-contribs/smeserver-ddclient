@@ -1,9 +1,4 @@
 <div id='paramlist'>
-  <script>
-    window.onload = function() {
-      SelectInput();
-    };
-  </script>
      <h2>
      %= l 'Params_for_IP_Retrieval'
      </h2>
@@ -25,23 +20,7 @@
 			%=l 'RETRIEVE_METHOD'
 		</span><span class=data>
 		    % param retrievemethod=>$ddc_datas->{"params"}->{"method"} unless param 'retrievemethod';
-			%=select_field  retrievemethod=>$methodlabels,id=>"retrievemethod",onchange=>"SelectInput()"
-			%= javascript begin
-			function SelectInput() {
-			  var method = document.querySelector("#retrievemethod");
-			  const types=['smeIF','smeCMD','web','router','if','ip','cmdv4','custom'];
-			  types.forEach((type)=>{
-				  var service = document.querySelector(`.${type}`);
-				  if (service != null) {
-					  if (method.value == type) {
-						 service.style.display  = 'block';
-					  } else {
-						 service.style.display  = 'none';
-					  }
-				  }
-		      })
-			} 
-			% end
+			%=select_field  retrievemethod=>$methodlabels,id=>"retrievemethod"
 		</span><br>
 		%# 
 		%# From here the one that is shown depends on the choice above
@@ -65,19 +44,7 @@
 				%=l 'Router password'
 			</span><span class=data>
 				% param retrieverouterpassword=>$ddc_datas->{"params"}->{"FWPassword"} unless param 'retrieverouterpassword';
-				%=password_field 'retrieverouterpassword', id=>'ddcPass'
-				%=label_for show=>"Show"
-				%=check_box show=>1,onclick=>"showPass()",style=>"vertical-align:middle;"
-				%= javascript begin
-				function showPass() {
-				  var x = document.getElementById("ddcPass");
-				  if (x.type === "password") {
-					x.type = "text";
-				  } else {
-					x.type = "password";
-				  }
-				} 
-				% end
+				%=password_field 'retrieverouterpassword', id=>'ddcPass', class=>'sme-password'
 			</span><br>
 		</div>
 
@@ -102,11 +69,11 @@
 		</div>
 		
 		%# Only if "cmd" is chosen
-		<div class=cmdv4>
+		<div class=cmd>
 			<span class=label cmd>
 				%=l 'RETRIEVE_CMD'
 			</span><span class=data cmd>
-				% param retrievecmd=>$ddc_datas->{"params"}->{"cmdv4"} unless param 'retrievecmd';
+				% param retrievecmd=>$ddc_datas->{"params"}->{"cmd"} unless param 'retrievecmd';
 				%=text_field  'retrievecmd'
 			</span><br>
 		</div>

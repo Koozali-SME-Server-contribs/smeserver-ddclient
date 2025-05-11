@@ -1,6 +1,7 @@
 % layout 'default', title => "Sme server 2 - Dynamic Clients", share_dir => './';
 
 % content_for 'module' => begin
+%= javascript '/js/ddclient.js'
 <div id="module" class="module ddclient-panel">
 
     % if (config->{debug} == 1) {

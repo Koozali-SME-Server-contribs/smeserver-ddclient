@@ -1,9 +1,4 @@
 <div id='modifydomain'>
-  <script>
-    window.onload = function() {
-      SelectInput();
-    };
-  </script>
      <h2>
      %= l 'MODIFY_DESCRIPTION'
      </h2><br>
@@ -34,23 +29,7 @@
 			%=l 'SERVERS_LABEL'
 		</span><span class=data>
 		    % param dns=>$ddc_datas->{"Domain_details"}->{"dns"};
-			%=select_field dns=>$dnslabels,id=>"dns",onchange=>"SelectInput()",onload=>"SelectInput()"
-			%= javascript begin
-			function SelectInput() {
-			  var method = document.querySelector("#dns");
-			  const types=['custom'];
-			  types.forEach((type)=>{
-				  var service = document.querySelector(`.${type}`);
-				  if (service != null) {
-					  if (method.value == type) {
-						 service.style.display  = 'block';
-					  } else {
-						 service.style.display  = 'none';
-					  }
-				  }
-		      })
-			}
-		 %end 
+			%=select_field dns=>$dnslabels,id=>"dns",class=>'selectinputcustom'
 		</span><br>
 
         %# Dependant on the custom choice from above       
@@ -79,19 +58,7 @@
 			%=l 'PASSWORD_LABEL'
 		</span><span class=data>
 		    % param password=>$ddc_datas->{"Domain_details"}->{"password"};
-			%=password_field 'password',id=>"ddcPass",value=>$ddc_datas->{"Domain_details"}->{"password"}
-			%=label_for show=>"Show"
-			%=check_box show=>1,onclick=>"showPass()",style=>"vertical-align:middle;"
-			%= javascript begin
-			function showPass() {
-			  var x = document.getElementById("ddcPass");
-			  if (x.type === "password") {
-				x.type = "text";
-			  } else {
-				x.type = "password";
-			  }
-			} 
-			% end
+			%=password_field 'password',id=>"ddcPass",value=>$ddc_datas->{"Domain_details"}->{"password"}, class=>'sme-password'
 		</span><br>
 		<span class=label>
 			%=l 'MX'
@@ -104,5 +71,3 @@
 		%= submit_button "$btn", class => 'action'
 	% end    
 </div>
-
- 
