@@ -243,7 +243,7 @@ sub do_display {
 			[ $c->l('Router/Firewall') => 'router' ],
 			[ $c->l('Interface') => 'if' ],
 			[ $c->l('IP') => 'ip' ],
-			[ $c->l('Command') => 'cmd' ]
+			[ $c->l('Command') => 'cmdv4' ]
 		]
     );
 
@@ -597,7 +597,7 @@ sub get_params {
         "DeamonUpdate" => $DeamonUpdate,
         "method"       => $method,
         "Extinterface" => $Extinterface,
-        "cmd"          => $cmd,
+        "cmdv4"          => $cmd,
         "ForceIP"      => $forceIP,
         "urlcheckip"   => $urlcheckip,
         "FWlogin"	   => $fwlogin,
@@ -632,7 +632,7 @@ sub pushParams {
 	} else {
 		$ddclient->set_prop( 'Extinterface' => $retrieveinterface );
 	}
-    $ddclient->set_prop( 'cmd'          => $retrievecmd );
+    $ddclient->set_prop( 'cmdv4'          => $retrievecmd );
     $ddclient->set_prop( 'ForceIP'      => $retrieveip );
     $ddclient->set_prop( 'fwlogin'      => $retrievefwlogin );
     $ddclient->set_prop( 'fwpassword'   => $retrievefwpassword );

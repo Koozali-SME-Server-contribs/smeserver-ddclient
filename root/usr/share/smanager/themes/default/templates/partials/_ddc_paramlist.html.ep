@@ -69,11 +69,11 @@
 		</div>
 		
 		%# Only if "cmd" is chosen
-		<div class=cmd>
+		<div class=cmdv4>
 			<span class=label cmd>
 				%=l 'RETRIEVE_CMD'
 			</span><span class=data cmd>
-				% param retrievecmd=>$ddc_datas->{"params"}->{"cmd"} unless param 'retrievecmd';
+				% param retrievecmd=>$ddc_datas->{"params"}->{"cmdv4"} unless param 'retrievecmd';
 				%=text_field  'retrievecmd'
 			</span><br>
 		</div>

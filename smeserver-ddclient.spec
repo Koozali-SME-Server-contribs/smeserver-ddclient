@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.0.0
-%define release 3
+%define release 4
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,9 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Sun May 11 2025 Brian Read <brianr@koozali.org> 11.0.0-4.sme
+- Fix generation of cmd option  [SME: 13001]
+
 * Sat May 10 2025 Brian Read <brianr@koozali.org> 11.0.0-3.sme
 - Get javascript working and password visible icon [SME: 13001]
 - Fix missing cmd in panel
