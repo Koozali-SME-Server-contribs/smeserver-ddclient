@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.0.0
-%define release 4
+%define release 5
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,9 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Fri Oct 03 2025 Brian Read <brianr@koozali.org> 11.0.0-5.sme
+- Remove smanager-refresh from spec file [SME: 13212]
+
 * Sun May 11 2025 Brian Read <brianr@koozali.org> 11.0.0-4.sme
 - Fix generation of cmd option  [SME: 13001]
 
@@ -350,10 +353,6 @@ rm -rf $RPM_BUILD_ROOT
 #/sbin/e-smith/signal-event smanager-refresh
 #systemctl restart smanager
 
-if (systemctl list-unit-files |grep smanager) then
-  echo "Smanager restart in spec file"
-  /sbin/e-smith/signal-event smanager-refresh;
-fi
 true
 
 
