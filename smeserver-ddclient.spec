@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.0.0
-%define release 7
+%define release 8
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,9 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Tue Oct 07 2025 Brian Read <brianr@koozali.org> 11.0.0-8.sme
+- Apply change from startform to start_form and endform to end_form to CGI panels [SME: 12775-87]
+
 * Fri Oct 03 2025 Brian Read <brianr@koozali.org> 11.0.0-7.sme
 - Make UTF8 changes and also fix any potential caching problems [SME: 13209]
 
