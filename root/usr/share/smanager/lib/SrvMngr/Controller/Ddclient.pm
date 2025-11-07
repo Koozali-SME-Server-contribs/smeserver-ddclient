@@ -47,160 +47,51 @@ sub get_devices_names {
 	#
 	# Router/Firewall devices from which it can get ip address
 	#
-	my $devices = ( [
-		[ '2Wire 1701HG Gateway' => '2wire' ],
-		[ '3com 3c886a 56k Lan Modem' => '3com-3c886a' ],
-		[ '3com OfficeConnect Remote 812' => '3com-oc-remote812' ],
-		[ 'Alcatel Speed Touch 510' => 'alcatel-510' ],
-		[ 'Alcatel/Thomson SpeedTouch 530' => 'alcatel-530' ],
-		[ 'Alcatel Speed Touch Pro' => 'alcatel-stp' ],
-		[ 'Allnet 1298' => 'allnet-1298' ],
-		[ 'Cayman 3220-H DSL' => 'cayman-3220h' ],
-		[ 'D-Link DI-524' => 'dlink-524' ],
-		[ 'D-Link DI-604' => 'dlink-604' ],
-		[ 'dlink-614' => 'D-Link DI-614+' ],
-		[ 'e-tech' => 'E-tech Router' ],
-		[ 'elsa-lancom-dsl10' => 'ELSA LanCom DSL/10 DSL FW' ],
-		[ 'elsa-lancom-dsl10-ch01' => 'ELSA LanCom DSL/10 DSL FW (isdn ch01)' ],
-		[ 'elsa-lancom-dsl10-ch02' => 'ELSA LanCom DSL/10 DSL FW (isdn ch01)' ],
-		[ 'linksys' => 'Linksys FW' ],
-		[ 'linksys-rv042-wan1' => 'Linksys RV042 Dual Homed Router WAN Port 2' ],
-		[ 'linksys-rv042-wan2' => 'Linksys RV042 Dual Homed Router WAN Port 2' ],
-		[ 'linksys-ver2' => 'Linksys FW version 2' ],
-		[ 'linksys-ver3' => 'Linksys FW version 3' ],
-		[ 'linksys-wcg200' => 'Linksys WCG200 FW' ],
-		[ 'linksys-wrt854g' => 'Linksys WRT854G FW' ],
-		[ 'maxgate-ugate3x00' => 'MaxGate UGATE-3x00 FW' ],
-		[ 'netcomm-nb3' => 'NetComm NB3' ],
-		[ 'netgear-dg834g' => 'netgear-dg834g' ],
-		[ 'netgear-rp614' => 'Netgear RP614 FW' ],
-		[ 'netgear-rt3xx' => 'Netgear FW' ],
-		[ 'netgear-wgt624' => 'Netgear WGT624' ],
-		[ 'netgear-wpn824' => 'Netgear WPN824 FW' ],
-		[ 'netopia-r910' => 'Netopia R910 FW' ],
-		[ 'olitec-SX200' => 'olitec-SX200' ],
-		[ 'rtp300' => 'Linksys RTP300' ],
-		[ 'siemens-ss4200' => 'Siemens SpeedStream 4200' ],
-		[ 'sitecom-dc202' => 'Sitecom DC-202 FW' ],
-		[ 'smc-barricade' => 'SMC Barricade FW' ],
-		[ 'smc-barricade-7004vbr' => 'SMC Barricade FW (7004VBR model config)' ],
-		[ 'smc-barricade-7401bra' => 'SMC Barricade 7401BRA FW' ],
-		[ 'smc-barricade-alt' => 'SMC Barricade FW (alternate config)' ],
-		[ 'sohoware-nbg800' => 'SOHOWare BroadGuard NBG800' ],
-		[ 'sveasoft' => 'Sveasoft WRT54G/WRT54GS' ],
-		[ 'thomson-st536v6' => 'Thomson SpeedTouch 536v6' ],
-		[ 'thomson-tg782' => 'Thomson/Technicolor TG782' ],
-		[ 'vigor-2200usb' => 'Vigor 2200 USB' ],
-		[ 'watchguard-edge-x' => 'Watchguard Edge X FW' ],
-		[ 'watchguard-soho' => 'Watchguard SOHO FW' ],
-		[ 'westell-6100' => 'Westell C90-610015-06 DSL Router' ],
-		[ 'xsense-aero' => 'Xsense Aero' ]	
-	] );
-	 return $devices;
-
-	
-	# Automatic loading of the devices from the ddclient program - I can't get this to pass the results successfully to the template
-    #my $output = `ddclient -list-devices`;  # Run ddclient command to get devices output
-    #my @lines;
-    #foreach my $line (split /\n/, $output) {
-        #$line =~ s/\s+//;  # Remove leading whitespace
-        #my ($field1, $field2) = split(' ', $line, 2);
-        #push @lines, [$field2, $field1];
-    #}
-    #return \@lines;  # Return a reference to the lines array
+	# Automatic loading of the devices from the ddclient program
+	my $output = `ddclient -list-devices`;
+	my @lines;
+	for my $line (split /\n/, $output) {
+		next if $line =~ /^\s*$/;  # skip empty lines
+		if ($line =~ /^(.+?)\s+(\S+)$/) {
+			my ($label, $id) = ($1, $2);
+			push @lines, [ $label, $id ];
+		}
+	}
+	return \@lines;
 }
 
 sub get_web_services_names {
-	#
-	# Web Services from which it can get ip address
-	#
-	my $webservices = ( [
-		[ 'dyndns-http://checkip.dyndns.org/' => 'dyndns' ],
-		[ 'freedns-https://freedns.afraid.org/dynamic/check.php' => 'freedns' ],
-		[ 'googledomains-https://domains.google.com/checkip' => 'googledomains' ],
-		[ 'he-https://checkip.dns.he.net/' => 'he' ],
-		[ 'ip4only.me-https://ip4only.me/api/' => 'ip4only.me' ],
-		[ 'ip6only.me-https://ip6only.me/api/' => 'ip6only.me' ],
-		[ 'ipify-ipv4-https://api.ipify.org/' => 'ipify-ipv4' ],
-		[ 'ipify-ipv6-https://api6.ipify.org/' => 'ipify-ipv6' ],
-		[ 'loopia:-https://dns.loopia.se/checkip/checkip.php' => 'loopia' ],
-		[ 'myonlineportal-https://myonlineportal.net/checkip' => 'myonlineportal' ],
-		[ 'noip-ipv4-http://ip1.dynupdate.no-ip.com/' => 'noip-ipv4' ],
-		[ 'noip-ipv6-http://ip1.dynupdate6.no-ip.com/' => 'noip-ipv6' ],
-		[ 'nsupdate.info-ipv4-https://ipv4.nsupdate.info/myip' => 'nsupdate.info-ipv4' ],
-		[ 'nsupdate.info-ipv6-https://ipv6.nsupdate.info/myip' => 'nsupdate.info-ipv6' ],
-		[ 'zoneedit-https://dynamic.zoneedit.com/checkip.html' => 'zoneedit' ]
-	] );
-	return $webservices
-
-    #my $output = `ddclient -list-web-services`;  # Run ddclient command to get web services output
-    #my @lines;
-    #foreach my $line (split /\n/, $output) {
-        #$line =~ s/\s+//;  # Remove leading whitespace
-        #my ($field1, $field2) = split(' ', $line, 2);
-        #push @lines, [$field2, $field1];
-    #}
-    #return \@lines;  # Return a reference to the lines array
+	##
+	## Web Services from which it can get ip address
+	##
+	# Automatic loading of the services from the ddclient program
+	my $output = `ddclient -list-web-services`;
+	my @lines;
+	for my $line (split /\n/, $output) {
+		next if $line =~ /^\s*$/;  # skip empty lines
+		if ($line =~ /^(.+)\s+(\S+)$/) {
+			my ($label, $id) = ($1, $2);
+			push @lines, [ $label, $id ];
+		}
+	}
+	return \@lines;
 }
-
+	
 sub get_dns_labels {
     #
     # dns service names
-    # Return array with translated results as well.
     #
-    # Note that "new" ones willl not have any description / translation, this can be added to /usr/share/smanager/lib/SrvMngr/I18N/Modules/Ddclient
-    #
-    my $c      = shift;
-    my $dnsservices = ( [     
-		[ $c->l('1984') => '1984' ],
-		[ $c->l('changeip') => 'changeip' ],
-		[ $c->l('cloudflare') => 'cloudflare' ],
-		[ $c->l('cloudns') => 'cloudns' ],
-		[ $c->l('digitalocean') => 'digitalocean' ],
-		[ $c->l('dinahosting') => 'dinahosting' ],
-		[ $c->l('dnsexit') => 'dnsexit' ],
-		[ $c->l('dnsmadeeasy') => 'dnsmadeeasy' ],
-		[ $c->l('domeneshop') => 'domeneshop' ],
-		[ $c->l('dondominio') => 'dondominio' ],
-		[ $c->l('dslreports') => 'dslreports' ],
-		[ $c->l('duckdns') => 'duckdns' ],
-		[ $c->l('dyndns1') => 'dyndns1' ],
-		[ $c->l('dyndns2') => 'dyndns2' ],
-		[ $c->l('easydns') => 'easydns' ],
-		[ $c->l('enom') => 'enom' ],
-		[ $c->l('freedns') => 'freedns' ],
-		[ $c->l('freemyip') => 'freemyip' ],
-		[ $c->l('gandi') => 'gandi' ],
-		[ $c->l('godaddy') => 'godaddy' ],
-		[ $c->l('googledomains') => 'googledomains' ],
-		[ $c->l('hetzner') => 'hetzner' ],
-		[ $c->l('infomaniak') => 'infomaniak' ],
-		[ $c->l('keysystems') => 'keysystems' ],
-		[ $c->l('mythicdyn') => 'mythicdyn' ],
-		[ $c->l('namecheap') => 'namecheap' ],
-		[ $c->l('nfsn') => 'nfsn' ],
-		[ $c->l('njalla') => 'njalla' ],
-		[ $c->l('noip') => 'noip' ],
-		[ $c->l('nsupdate') => 'nsupdate' ],
-		[ $c->l('ovh') => 'ovh' ],
-		[ $c->l('porkbun') => 'porkbun' ],
-		[ $c->l('regfishde') => 'regfishde' ],
-		[ $c->l('sitelutions') => 'sitelutions' ],
-		[ $c->l('woima') => 'woima' ],
-		[ $c->l('yandex') => 'yandex' ],
-		[ $c->l('zoneedit') => 'zoneedit' ]	
-	] );	
-	return $dnsservices;    
-    
-    #my $output = `ddclient -list-protocols`;  # Run ddclient command and capture the output
-    #my @protocols;
-    #foreach my $line (split /\n/, $output) {
-        #my ($protocol) = $line =~ /\s*(\S+)/;
-        #next unless $protocol;  # Skip if protocol is empty or contains only whitespace
-        #my $custom_value = "$protocol.$c->l($protocol)";  # Additional column value using $c->l(protocol)
-        #push @protocols, [$custom_value, $protocol];
-    #}
-   #return \@protocols;  # Return a reference to the protocols array
+  	# Automatic loading of the dns services from the ddclient program
+	my $c = shift;
+	my $output = `ddclient -list-protocols`;
+	my @protocols;
+	for my $line (split /\n/, $output) {
+		next unless $line =~ /\S/; # skip empty lines
+		chomp($line);
+		my $label = $c->l($line);
+		push @protocols, [ $label, $line ];
+	}
+	return \@protocols;
 }
 
 sub main {
@@ -512,12 +403,14 @@ sub get_domain_table {
             }
 
             my $content;
-            if ( $properties{'Content'} eq 'wwwpublic' ) {
-                $content = $c->l('PRIMARY_SITE');
-            }
-            else {
-                $content = $c->l( 'CONTENT', $properties{'Content'} );
-            }
+            # Make a bit more robust.
+			if (defined $properties{'Content'} && $properties{'Content'} eq 'wwwpublic') {
+				$content = $c->l('PRIMARY_SITE');
+			} else {
+				# To avoid passing undefined to $c->l, ensure Content is defined or use a fallback
+				my $content_key = defined $properties{'Content'} ? $properties{'Content'} : '';
+				$content = $c->l('CONTENT', $content_key);
+			}
 
             my $public;
             my %thisrow;

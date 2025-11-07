@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.0.0
-%define release 8
+%define release 9
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,11 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Fri Nov 07 2025 Brian Read <brianr@koozali.org> 11.0.0-9.sme
+- Make access to domain properties content more robust. [SME: 13276]
+- Finally Sort out permisssions on ddclient.conf [SME: 13276]
+- Get the dropdown choices from the ddclient program [SME: 13276]
+
 * Tue Oct 07 2025 Brian Read <brianr@koozali.org> 11.0.0-8.sme
 - Apply change from startform to start_form and endform to end_form to CGI panels [SME: 12775-87]
 
@@ -344,14 +349,18 @@ perl createlinks
 
 %install
 rm -rf $RPM_BUILD_ROOT
+mkdir -p $RPM_BUILD_ROOT/etc/ddclient
+touch $RPM_BUILD_ROOT/etc/ddclient/ddclient.conf
+#mkdir -p $RPM_BUILD_ROOT/var/cache/ddclient
 (cd root   ; find . -depth -print | cpio -ldump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
+ --dir /etc/ddclient/  'attr(0600,root,ddclient)' \
+ --file /etc/ddclient/ddclient.conf  'attr(0600,root,ddclient)' \
+ --dir /var/cache/ddclient/  'attr(0700,root,ddclient)' \
+ --file /var/cache/ddclient/ddclient.cache 'attr(0640,root,ddclient)' \
 > %{name}-%{version}-filelist
-echo "%doc COPYING"  >> %{name}-%{version}-filelist
-
-# --dir /etc/ddclient  'attr(0600,ddclient,ddclient)' \
-# --dir /var/cache/ddclient 'attr(0600,ddclient,ddclient)' \
+echo "%doc COPYING"  >> %{name}-%{version}-filelist 
 
 %clean 
 rm -rf $RPM_BUILD_ROOT
@@ -367,4 +376,3 @@ true
 
 %files -f %{name}-%{version}-filelist
 %defattr(-,root,root)
-
