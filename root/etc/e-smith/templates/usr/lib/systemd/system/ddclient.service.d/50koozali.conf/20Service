@@ -11,8 +11,7 @@ $OUT .= "Type=forking\n";
 $OUT .= "EnvironmentFile=-\/etc\/sysconfig\/ddclient\n";
 $OUT .= "ExecReload=/usr/bin/kill -HUP \$MAINPID\n";
 $OUT .= "ExecStartPre=\n";
-$OUT .= "ExecStartPre=\/bin\/touch \/var\/cache\/ddclient\/ddclient.cache\n";
 $OUT .= "ExecStart=\n";
-$OUT .= "ExecStart=\/usr\/sbin\/ddclient -file \/etc\/ddclient\/ddclient.conf -$debug -$verbose -$quiet -$syslog -pid \/var\/run\/ddclient.pid";
+$OUT .= "ExecStart=\/usr\/sbin\/ddclient -file \/etc\/ddclient\/ddclient.conf -$debug -$verbose -$quiet -$syslog";
 $OUT .= "\n";
 }

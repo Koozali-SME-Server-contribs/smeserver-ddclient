@@ -5,7 +5,8 @@
         $OUT .= qq(
 daemon=$deamonupdate                                     # check every $deamonupdate seconds
 syslog=yes                                     # log update msgs to syslog
-pid=/run/ddclient.pid                      # record PID in file.
+pid=/run/ddclient/ddclient.pid              # record PID in file.
+cache=/var/cache/ddclient/ddclient.cache    # cache external IP addresses
 ssl=$ssl                                        # Set SSL
 );
 

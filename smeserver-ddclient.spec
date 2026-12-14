@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.1.0
-%define release 1
+%define release 2
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -20,11 +20,14 @@ Obsoletes: sme7-ddclient
 BuildArchitectures: noarch
 Requires: smeserver-release >= 10.0
 #Requires: smeserver-manager >= 0.1.0-24
-Requires: ddclient >= 3.11.1
+Requires: ddclient >= 4.0.0-3
 Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Mon Dec 14 2026 Brian Read <brianr@koozali.org> 11.1.0-2.sme
+- ddclient pid/cache alignment: canonical pid /run/ddclient/ddclient.pid in config only, explicit cache=, drop -pid/touch from drop-in, remove cache ownership from genfilelist and align config attrs with templates.metadata [SME: 13907]
+
 * Sat Dec 12 2026 Brian Read <brianr@koozali.org> 11.1.0-1.sme
 - Stop localizing ddclient protocol/provider names in SM2 panel: render them via a display-only protocol map instead of gettext (proper nouns, removed from .lex/.po), fixing broken label entries such as 1984 showing its URL [SME: 13907]
 - Fix cmd property name mismatch in SM2 panel [SME: 13907]
@@ -368,14 +371,11 @@ perl createlinks
 rm -rf $RPM_BUILD_ROOT
 mkdir -p $RPM_BUILD_ROOT/etc/ddclient
 touch $RPM_BUILD_ROOT/etc/ddclient/ddclient.conf
-#mkdir -p $RPM_BUILD_ROOT/var/cache/ddclient
 (cd root   ; find . -depth -print | cpio -ldump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
- --dir /etc/ddclient/  'attr(0600,root,ddclient)' \
- --file /etc/ddclient/ddclient.conf  'attr(0600,root,ddclient)' \
- --dir /var/cache/ddclient/  'attr(0700,root,ddclient)' \
- --file /var/cache/ddclient/ddclient.cache 'attr(0640,root,ddclient)' \
+ --dir /etc/ddclient/  'attr(0750,root,ddclient)' \
+ --file /etc/ddclient/ddclient.conf  'attr(0640,root,ddclient)' \
 > %{name}-%{version}-filelist
 echo "%doc COPYING"  >> %{name}-%{version}-filelist 
 

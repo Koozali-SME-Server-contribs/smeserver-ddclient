@@ -84,7 +84,7 @@ There is **no test suite**. Validation is manual: inspect generated `ddclient.co
 
 ### Versioning & changelog (required for every change)
 - The package version/release live at the top of `smeserver-ddclient.spec`
-  (`Version:` / `Release:` macros). Current release line is `11.1.0` / `1`.
+  (`Version:` / `Release:` macros). Current release line is `11.1.0` / `2`.
 - **Every functional change must**:
   1. Bump `%release` (usually by 1) in the spec.
   2. Add a new `%changelog` entry at the top, matching the exact format:
@@ -128,8 +128,10 @@ There is **no test suite**. Validation is manual: inspect generated `ddclient.co
   comments around subroutine groups.
 - SM2 templates: Mojolicious `.ep` syntax, partials under `partials/_ddc_*`.
 - Keep the spec's `%install` section's `genfilelist` attribute overrides
-  (`/etc/ddclient/ddclient.conf` is `0600 root ddclient`) consistent with any
-  permission changes.
+  (`/etc/ddclient/ddclient.conf` is `0640 root ddclient`, matching
+  `templates.metadata`) consistent with any permission changes. The
+  `/var/cache/ddclient` cache dir/file are owned by the `ddclient` RPM —
+  do not re-declare them here.
 
 ## Things to be careful about
 
