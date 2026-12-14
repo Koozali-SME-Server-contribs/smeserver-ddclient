@@ -84,7 +84,7 @@ There is **no test suite**. Validation is manual: inspect generated `ddclient.co
 
 ### Versioning & changelog (required for every change)
 - The package version/release live at the top of `smeserver-ddclient.spec`
-  (`Version:` / `Release:` macros). Current release line is `11.1.0` / `2`.
+  (`Version:` / `Release:` macros). Current release line is `11.1.0` / `3`.
 - **Every functional change must**:
   1. Bump `%release` (usually by 1) in the spec.
   2. Add a new `%changelog` entry at the top, matching the exact format:

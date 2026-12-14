@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.1.0
-%define release 2
+%define release 3
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -20,11 +20,14 @@ Obsoletes: sme7-ddclient
 BuildArchitectures: noarch
 Requires: smeserver-release >= 10.0
 #Requires: smeserver-manager >= 0.1.0-24
-Requires: ddclient >= 4.0.0-3
+Requires: ddclient >= 4.0.0-4
 Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Mon Dec 14 2026 Brian Read <brianr@koozali.org> 11.1.0-3.sme
+- Use /run/ddclient/ddclient.pid (not /var/run/...) in ip-up template; require ddclient >= 4.0.0-4 [SME: 13907]
+
 * Mon Dec 14 2026 Brian Read <brianr@koozali.org> 11.1.0-2.sme
 - ddclient pid/cache alignment: canonical pid /run/ddclient/ddclient.pid in config only, explicit cache=, drop -pid/touch from drop-in, remove cache ownership from genfilelist and align config attrs with templates.metadata [SME: 13907]
 
