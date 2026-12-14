@@ -83,12 +83,12 @@ sub get_dns_labels {
     #
   	# Automatic loading of the dns services from the ddclient program
 	my $c = shift;
+	my @protocols = ( [ $c->l('CUSTOMDNS'), 'CUSTOMDNS' ] );
 	my $output = `ddclient -list-protocols`;
-	my @protocols;
 	for my $line (split /\n/, $output) {
 		next unless $line =~ /\S/; # skip empty lines
 		chomp($line);
-		my $label = $c->l($line);
+		my $label = display_protocol($line);
 		push @protocols, [ $label, $line ];
 	}
 	return \@protocols;
@@ -100,6 +100,9 @@ sub main {
     # Initial para from the Wiki.
     #
     my $c = shift;
+    # Reset per-request state in the persistent worker so banners/state from a
+    # previous request do not reappear on this fresh page load.
+    %ddc_datas = ();
     $ddc_datas{"first"} = 'DESCRIPTION';
     do_display( $c, %ddc_datas );
 }
@@ -193,7 +196,7 @@ sub do_update_domain {
         my $dns    = $c->param('dns');
         my $domain = $c->param('domainname');
         $ddc_datas{"success"} = $c->l( "SUCCESSFULLY_MODIFIED", $domain,
-            $c->l( '' . $dns ) );
+            display_protocol( $dns ) );
         do_display( $c, %ddc_datas );
     }
     else {
@@ -241,7 +244,7 @@ sub do_create_custom_actual {
         my $dns    = $c->param('dns');
         my $domain = $c->param('domainname');
         $ddc_datas{"success"} = $c->l( "SUCCESSFULLY_DELETED", $domain,
-            $c->l( '' . $dns ) );
+            display_protocol( $dns ) );
         do_display( $c, %ddc_datas );
     }
     else {
@@ -342,34 +345,7 @@ sub do_delete_domain {
 
     if ( $retmsg eq "ok" ) {
         $ddc_datas{"success"} = $c->l( "SUCCESSFULLY_DELETED", $domain,
-            $c->l( '' . $c->param("dns") ) );
-    }
-    else { $ddc_datas{"error"} = $retmsg; }
-    do_display( $c, %ddc_datas );
-
-}
-
-sub do_delete_custom {
-    #
-    # Actually delete the custom  domain
-    # Return to initial page with message at the top.
-    #
-    my $c      = shift;
-    my $route  = $c->current_route;
-    my $title  = $c->l("REMOVE_TITLE");
-    my $modul  = '';
-    my $retmsg = "";
-    my $domain = $c->param("Domain");
-    $db  = esmith::ConfigDB::UTF8->open();
-	$adb = esmith::AccountsDB::UTF8->open();
-	$domaindb = esmith::ConfigDB::UTF8->open('/home/e-smith/db/domains') or die "Unable to open domains db";
-	$edb = esmith::ConfigDB::UTF8->open('/home/e-smith/db/ddclient') or $edb = esmith::ConfigDB::UTF8->create('/home/e-smith/db/ddclient');
-	$ddc_datas{"first"} = '';
-
-    #Delete it and return to front summary panel - depends on route domain or custom
-    $retmsg = performDeleteCustom( $c, $domain );
-    if ( $retmsg eq "ok" ) {
-        $ddc_datas{"success"} = $c->l( "SUCCESSFULLY_DELETED", $domain );
+            display_protocol( $c->param("dns") ) );
     }
     else { $ddc_datas{"error"} = $retmsg; }
     do_display( $c, %ddc_datas );
@@ -435,7 +411,7 @@ sub get_domain_table {
                     "Description"    => $properties{'Description'},
                     "Content"        => $content,
                     "dns"            => $extraprops{'dns'},
-                    "Publication"    => (defined $extraprops{dns} ? $c->l($extraprops{dns}) : ''),
+                    "Publication"    => (defined $extraprops{dns} ? display_protocol($extraprops{dns}) : ''),
                     "customprotocol" => $properties{"customprotocol"},
                     "customdns"      => $properties{"customdns"},
                     "login"          => $properties{"login"},
@@ -480,7 +456,7 @@ sub get_custom_table {
                 'Domain'      => $domain,
                 "Description" => $content,
                 "dns"         => $publish,
-                "Publication" => $c->l( '' . $publish )
+                "Publication" => display_protocol( $publish )
                 ,    #msg ddc prefix for ddclient
                 "customprotocol" => $vals->prop("customprotocol"),
                 "customdns"      => $vals->prop("customdns"),
@@ -557,7 +533,7 @@ sub pushParams {
 	} else {
 		$ddclient->set_prop( 'Extinterface' => $retrieveinterface );
 	}
-    $ddclient->set_prop( 'cmdv4'          => $retrievecmd );
+    $ddclient->set_prop( 'cmd'            => $retrievecmd );
     $ddclient->set_prop( 'ForceIP'      => $retrieveip );
     $ddclient->set_prop( 'fwlogin'      => $retrievefwlogin );
     $ddclient->set_prop( 'fwpassword'   => $retrievefwpassword );
@@ -580,7 +556,7 @@ sub performModifyDomain {
     #------------------------------------------------------------
 
     my $domainName = $c->param('domainName');
-    if ( $domainName =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+    if ( $domainName =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
         $domainName = $1;
     }
     else {
@@ -588,7 +564,7 @@ sub performModifyDomain {
     }
 
     my $domainLogin = $c->param('login');
-    if ( $domainLogin =~ /([\-\'\w][\-\'\w\s\.\@]*)$/ ) {
+    if ( $domainLogin =~ /^([\-\'\w][\-\'\w\s\.\@]*)$/ ) {
         $domainLogin = $1;
     }
     else {
@@ -596,7 +572,7 @@ sub performModifyDomain {
     }
 
     my $domainPassword = $c->param('password');
-    if ( $domainPassword =~ /(.*)$/ ) {
+    if ( $domainPassword =~ /^(.*)$/ ) {
         $domainPassword = $1;
     }
     else {
@@ -610,12 +586,10 @@ sub performModifyDomain {
 
     my $dns = $c->param('dns');
     if ( $dns eq 'CUSTOMDNS' ) {
-        if ( $customDNS =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+        if ( $customDNS =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
             $customDNS = $1;
         }
-        else
-
-        {
+        else {
             return $c->l( 'CUSTOMDNS_VALIDATION_ERROR', $domainName );
         }
     }
@@ -638,7 +612,7 @@ sub performModifyDomain {
 
     $domaindb->reload();
 
-    system( "/sbin/e-smith/signal-event", "ddclient" );
+    system( "/sbin/e-smith/signal-event", "domain-modify" );
     return "ok";
 }
 
@@ -649,7 +623,7 @@ sub performDeleteDomain {
     # Attempt to delete domain
     #------------------------------------------------------------
 
-    if ( $domain =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+    if ( $domain =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
         $domain = $1;
     }
     else {
@@ -690,30 +664,21 @@ sub performCreateCustom {
     #------------------------------------------------------------
 
     my $domainName = $c->param('domainName');
-    if ( $domainName =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+    if ( $domainName =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
         $domainName = $1;
     }
     else {
         return $c->l( 'DOMAIN_NAME_VALIDATION_ERROR', $domainName );
     }
 
-    foreach my $domain ( $edb->get_all_by_prop( type => 'domain' ) ) {
-        my $key = $domain->key;
-        if ( $key eq $domainName ) {
-            return $c->l( 'DOMAIN_NAME_ALREADY_EXIST', $domainName );
-        }
-    }
-
-    foreach my $domain ( $domaindb->get_all_by_prop( type => 'ddhost' ) ) {
-        my $key = $domain->key;
-        if ( $key eq $domainName ) {
-            return $c->l( 'DOMAIN_NAME_ALREADY_EXIST', $domainName );
-        }
+    # Ensure the domain name is not already in use in either database
+    if ( defined $edb->get($domainName) || defined $domaindb->get($domainName) ) {
+        return $c->l( 'DOMAIN_NAME_ALREADY_EXIST', $domainName );
     }
 
     my $domainDesc  = $c->param('desc');
     my $domainLogin = $c->param('login');
-    if ( $domainLogin =~ /([\-\'\w][\-\'\w\s\.\@]*)$/ ) {
+    if ( $domainLogin =~ /^([\-\'\w][\-\'\w\s\.\@]*)$/ ) {
         $domainLogin = $1;
     }
     else {
@@ -721,7 +686,7 @@ sub performCreateCustom {
     }
 
     my $domainPassword = $c->param('password');
-    if ( $domainPassword =~ /(.*)$/ ) {
+    if ( $domainPassword =~ /^(.*)$/ ) {
         $domainPassword = $1;
     }
     else {
@@ -735,7 +700,7 @@ sub performCreateCustom {
 
     my $dns = $c->param('dns');
     if ( $dns eq 'CUSTOMDNS' ) {
-        if ( $customDNS =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+        if ( $customDNS =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
             $customDNS = $1;
         }
         else {
@@ -773,7 +738,7 @@ sub performModifyCustom {
     #------------------------------------------------------------
 
     my $domainName = $c->param('domainName');
-    if ( $domainName =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+    if ( $domainName =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
         $domainName = $1;
     }
     else {
@@ -781,7 +746,7 @@ sub performModifyCustom {
     }
 
     my $domainLogin = $c->param('login');
-    if ( $domainLogin =~ /([\-\'\w][\-\'\w\s\.\@]*)$/ ) {
+    if ( $domainLogin =~ /^([\-\'\w][\-\'\w\s\.\@]*)$/ ) {
         $domainLogin = $1;
     }
     else {
@@ -789,7 +754,7 @@ sub performModifyCustom {
     }
 
     my $domainPassword = $c->param('password');
-    if ( $domainPassword =~ /(.*)$/ ) {
+    if ( $domainPassword =~ /^(.*)$/ ) {
         $domainPassword = $1;
     }
     else {
@@ -803,12 +768,10 @@ sub performModifyCustom {
 
     my $dns = $c->param('dns');
     if ( $dns eq 'CUSTOMDNS' ) {
-        if ( $customDNS =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+        if ( $customDNS =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
             $customDNS = $1;
         }
-        else
-
-        {
+        else {
             return $c->l( 'CUSTOMDNS_VALIDATION_ERROR', $domainName );
         }
     }
@@ -842,7 +805,7 @@ sub performDeleteCustom {
     # Attempt to delete domain
     #------------------------------------------------------------
 
-    if ( $domain =~ /([a-zA-Z0-9\-\.]+)$/ ) {
+    if ( $domain =~ /^([a-zA-Z0-9\-\.]+)$/ ) {
         $domain = $1;
     }
     else {
@@ -882,6 +845,36 @@ sub ddclient_web_services_options {
     }
 
     return \@options;
+}
+
+# Friendly display labels for ddclient protocol ids.
+#
+# `ddclient -list-protocols` emits short, internal protocol ids (e.g.
+# dyndns2, changeip, cloudflare). Most are already readable as-is, but a
+# few are cryptic or lowercased brand tokens. We map only the ones worth a
+# friendlier name here. This is a display-only alias; it is intentionally
+# NOT routed through the gettext machinery, because protocol/provider names
+# are proper nouns that should not be translated (and this avoids the old
+# practice of shipping dozens of identity translation entries).
+my %PROTOCOL_DISPLAY = (
+    '1984'          => '1984 Hosting',
+    'dyndns1'       => 'DynDNS',
+    'dyndns2'       => 'DynDNS',
+    'dyndns3'       => 'DynDNS',
+    'changeip'      => 'ChangeIP',
+    'dslreports'    => 'DSL Reports',
+    'enom'          => 'eNom',
+    'mythicdyn'     => 'Mythic Beasts',
+    'nfsn'          => 'NearlyFreeSpeech.net',
+    'njalla'        => 'Njalla',
+    'nsupdate'      => 'nsupdate (BIND)',
+    'regfishde'     => 'RegFish.de',
+);
+
+sub display_protocol {
+    my ($id) = @_;
+    return '' unless defined $id && length $id;
+    return $PROTOCOL_DISPLAY{ lc $id } // $id;
 }
 
 sub ddclient_protocol_options {

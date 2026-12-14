@@ -11,26 +11,19 @@
     % }
     
     <h1><%=$title%></h1>
-     %= $modul
-     
-   	%if ($ddc_datas->{first}) {
-	    <br><p>
-		%=$c->render_to_string(inline =>$c->l($ddc_datas->{first}))
-		</p>
 
+    % if ($ddc_datas->{first}) {
+	<p>
+		%= $c->render_to_string(inline => $c->l($ddc_datas->{first}))
+	</p>
 	%} elsif ($ddc_datas->{success}) {
-		<div class='sme-border'>
-	       <h2> Operation Status Report</h2><p>
-			%= $c->l($ddc_datas->{success});
-			</p>
-		</div>
-
-	   %} elsif ($ddc_datas->{error}) { 
-	   <div class='sme-error'>
-	       <h2> Operation Status Report - error</h2><p>
-			%= $c->l($ddc_datas->{error});
-			</p>
-    	</div>
+	<div class='success'>
+		%= $c->l($ddc_datas->{success})
+	</div>
+	%} elsif ($ddc_datas->{error}) {
+	<div class='sme-error'>
+		%= $c->l($ddc_datas->{error})
+	</div>
 	%}
 
     % if ($ddc_datas->{trt} eq 'NEW') {

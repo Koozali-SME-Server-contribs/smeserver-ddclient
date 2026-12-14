@@ -1,0 +1,98 @@
+/* ------------------------------------------------------------------
+ * ddclient panel styles
+ *
+ * The SM2 modern form layout mirrors the dnf config panel (fieldset +
+ * grid label/control rows). These rules provide the same visual
+ * treatment for the ddclient panel without depending on dnf.css.
+ * ------------------------------------------------------------------ */
+
+.ddclient-panel fieldset.ddclient-config {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ddclient-panel fieldset.ddclient-config legend {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+/* One form row: label column + control column */
+.ddclient-panel .ddclient-field {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0;
+  align-items: center;
+  width: 60%;
+}
+
+/*
+.ddclient-panel .ddclient-field label {
+  font-weight: bold;
+  background-color: #e8f3e1;
+  text-align: right;
+  vertical-align: top;
+  padding: 6px 0.5rem 1px 0;
+  box-sizing: border-box;
+}
+*/
+
+/* Conditional field groups (router/web/interface/cmd/ip/custom) */
+.ddclient-panel .ddclient-field-group {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0;
+  align-items: center;
+  width: 60%;
+}
+
+/* Make the labels inside a field‑group look exactly like the ones in .ddclient-field */
+.ddclient-panel .ddclient-field label,
+.ddclient-panel .ddclient-field-group label {
+  font-weight: bold;
+  background-color: #e8f3e1;
+  text-align: right;
+  vertical-align: top;
+  padding: 6px 0.5rem 1px 0;
+  box-sizing: border-box;
+}
+
+.ddclient-panel .ddclient-field-control input[type="text"],
+.ddclient-panel .ddclient-field-control input[type="number"],
+.ddclient-panel .ddclient-field-control input[type="password"],
+.ddclient-panel .ddclient-field-control select {
+  max-width: 36rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Help text below a field */
+.ddclient-panel .ddclient-help {
+  margin: 0.5rem 0 0.75rem 0;
+}
+
+/* Submit area */
+.ddclient-panel .ddclient-actions {
+  margin-top: 0.85rem;
+}
+
+/* Static detail rows (modify/delete panels) */
+.ddclient-panel .ddclient-static {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0;
+  align-items: center;
+  width: 60%;
+}
+
+.ddclient-panel .ddclient-static .ddclient-label {
+  font-weight: bold;
+  background-color: #e8f3e1;
+  text-align: right;
+  vertical-align: top;
+  padding: 6px 0.5rem 1px 0;
+  box-sizing: border-box;
+}

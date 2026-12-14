@@ -37,7 +37,9 @@ my $edb = esmith::ConfigDB->open($filename);
     $domaindb->set_prop( "$currentdom" , "SystemPrimaryDomain" , "no" );
     $domaindb->set_prop( "$currentdom" , "Removable" , "yes" );
     $domaindb->set_prop( "$currentdom" , "Nameservers" , "internet" );
-    $domaindb->set_prop( "$currentdom" , "Content" , "Primary" );
+    # 'wwwpublic' is the value the panels treat as the primary site (the
+    # controller and legacy CGI check for Content eq 'wwwpublic').
+    $domaindb->set_prop( "$currentdom" , "Content" , "wwwpublic" );
               }
 
          foreach my $extradomain ($edb->get_all_by_prop(type=>'domain'))

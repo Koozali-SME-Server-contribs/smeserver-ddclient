@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-manager Ddclient module\n"
+"POT-Creation-Date: 2026-12-12 10:01+0000\n"
+"PO-Revision-Date: 2026-12-12 10:01+0000\n"
+"Last-Translator: unassigned\n"
+"Language-Team: unassigned\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "APPLY"
+msgstr "Save"
+
+msgid "CONTENT"
+msgstr "%1 i-bay"
+
+msgid "CONTENT_FIELD_DESCRIPTION"
+msgstr "For the web site, you may choose your primary web site or any i-bay as the content."
+
+msgid "CREATE_DESCRIPTION"
+msgstr "You can create a domain to use for the Dynamic DNS Service that you use and set or change the username and password"
+
+msgid "CREATE_TITLE"
+msgstr "Create a new publication virtual domain"
+
+msgid "CURRENT_LIST_OF_DOMAINS"
+msgstr "Current list of virtual domains"
+
+msgid "CUSTOMDNS"
+msgstr "Custom Dynamic DNS Provider"
+
+msgid "CUSTOMDNS_LABEL"
+msgstr "Custom server Address"
+
+msgid "CUSTOMDNS_VALIDATION_ERROR"
+msgstr "Error: unexpected or missing characters in custom server address field of domain  %1.  The server address should contain one or more letters, numbers, periods and minus signs.  Did not apply the change."
+
+msgid "CUSTOM_DESCRIPTION"
+msgstr "You can use a custom dynamic dns provider if yours is not in the published list. Please fill the custom fields with the appropriate settings"
+
+msgid "CUSTOM_PROTOCOL_LABEL"
+msgstr "Custom ddclient Protocol"
+
+msgid "Command"
+msgstr "Command to execute"
+
+msgid "DESCRIPTION"
+msgstr "Use this contrib when you have a sme server connected to a ISP service using a dynamic IP, and you wish to host multiple domains. ddclient is a client for updating dynamic DNS entries for domains hosted at different DNS providers. Configure your dynamic host domains via the ddclient server manager panel. ddclient can be used on servers configured in server gateway mode or in server only mode. See the SmeServer documentation at <a href=\"https://wiki.contribs.org/Ddclient\">https://wiki.contribs.org/Ddclient</a>"
+
+msgid "DESCRIPTION_LABEL"
+msgstr "Domain description"
+
+msgid "DOMAIN_DESCRIPTION_VALIDATION_ERROR"
+msgstr "Error: unexpected or missing characters in domain description %1.  Did not create new domain."
+
+msgid "DOMAIN_IN_USE_ERROR"
+msgstr "Error: domain %1 is already in use.  Did not create  new domain."
+
+msgid "DOMAIN_LOGIN_VALIDATION_ERROR"
+msgstr "Domain login must not be blank and only consist of letter, numbers, \".\" or \"@\""
+
+msgid "DOMAIN_NAME_ALREADY_EXIST"
+msgstr "Error: this domain:\"%1\" already exists. Please chose another."
+
+msgid "DOMAIN_NAME_LABEL"
+msgstr "Domain Name"
+
+msgid "DOMAIN_NAME_VALIDATION_ERROR"
+msgstr "Error: unexpected or missing characters in domain name %1.  The domain name should contain one or more letters, numbers, periods and minus signs.  Did not create new domain."
+
+msgid "DOMAIN_PASSWORD_VALIDATION_ERROR"
+msgstr "DOMAIN_PASSWORD_VALIDATION_ERROR"
+
+msgid "ERROR_WHILE_REMOVING_DOMAIN"
+msgstr "Error: internal failure while removing publication of %1."
+
+msgid "FORM_DESCRIPTION"
+msgstr "Virtual Domains for publication on the net:"
+
+msgid "FORM_TITLE"
+msgstr "Create, remove or change the publication of virtual domains"
+
+msgid "FREE_FORM_DESCRIPTION"
+msgstr "Here you can create any domain name to publish over the net:"
+
+msgid "IP"
+msgstr "Manual IP setting"
+
+msgid "Interface"
+msgstr "IP from interface"
+
+msgid "MODIFY_DESCRIPTION"
+msgstr "You can modify the Dynamic DNS Service that you use and change the username and password"
+
+msgid "MODIFY_TITLE"
+msgstr "Modify virtual domain"
+
+msgid "MX"
+msgstr "record MX"
+
+msgid "NAME_LABEL"
+msgstr "Login to publish"
+
+msgid "NONEXISTENT_DOMAIN_ERROR"
+msgstr "Error: %1 is not an existing domain."
+
+msgid "NO_VIRTUAL_DOMAINS"
+msgstr "There are no virtual domains in the system."
+
+msgid "PASSWORD_LABEL"
+msgstr "Password to publish"
+
+msgid "PRIMARY_SITE"
+msgstr "Primary Site"
+
+msgid "PUBLICATION"
+msgstr "Publication"
+
+msgid "Params_for_IP_Retrieval"
+msgstr " Parameters to control how the IP of your server is found:"
+
+msgid "REMOVE_DESCRIPTION"
+msgstr "<p>You are about to remove the publication of domain %1 (%2) on %3.</p>\n<p>\n<b>Are you sure you wish to remove this domain's publication?</b>\n</p>"
+
+msgid "REMOVE_TITLE"
+msgstr "Remove publication of virtual domain"
+
+msgid "RESERVED_SECURE_DOMAIN_ERROR"
+msgstr "Error: domain %1 is reserved to provide a secured webserver for the virtual domain %2.  Did not create new domain."
+
+msgid "RESERVED_SECURE_SYSTEM_DOMAIN_ERROR"
+msgstr "Error: domain %1 is reserved to provide a secured webserver for your system domain name %2.  Did not create new domain."
+
+msgid "RETRIEVE_CMD"
+msgstr "Command to execute to get IP"
+
+msgid "RETRIEVE_DEAMONUPDATE"
+msgstr "Deamon update (seconds)"
+
+msgid "RETRIEVE_IF"
+msgstr "Local interface to get new IP"
+
+msgid "RETRIEVE_IP"
+msgstr "IP to manually force"
+
+msgid "RETRIEVE_METHOD"
+msgstr "Method to retrieve new IP:"
+
+msgid "RETRIEVE_SSL"
+msgstr "SSL update"
+
+msgid "RETRIEVE_URLCHECKIP"
+msgstr "Url for the external IP"
+
+msgid "Router login"
+msgstr "Router login"
+
+msgid "Router password"
+msgstr "Router password"
+
+msgid "Router type"
+msgstr "Router type"
+
+msgid "Router/Firewall"
+msgstr "Router/Firewall"
+
+msgid "SERVERS_LABEL"
+msgstr "Where to publish"
+
+msgid "SME configuration DB"
+msgstr "SME configuration DB"
+
+msgid "SME external Interface"
+msgstr "SME external interface"
+
+msgid "SUCCESSFULLY_CREATED"
+msgstr "Successfully publication domain %1 on %2."
+
+msgid "SUCCESSFULLY_DELETED"
+msgstr "Successfully deleted publication of %1 on %2."
+
+msgid "SUCCESSFULLY_MODIFIED"
+msgstr "Successfully modified the publication %1 on %2."
+
+msgid "SUCCESSFULLY_MODIFIED_RETRIEVE_IP"
+msgstr "You have successfully modified the retrieve IP options."
+
+msgid "SYSTEM_DOMAIN_ERROR"
+msgstr "Error: domain %1 is your system domain name.  You cannot have a virtual domain with the same name.  Did not create new domain."
+
+msgid "Web service"
+msgstr "Web service"
+
+msgid "ddclient"
+msgstr "Dynamic Clients"
+
+msgid "web"
+msgstr "Web query"

@@ -21,17 +21,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function SelectInput_custom() {
   var method = document.querySelector("#dns");
-  const types=['custom'];
-  types.forEach((type)=>{
-	  var service = document.querySelector(`.${type}`);
-	  if (service != null) {
-		  if (method.value == type) {
-			 service.style.display  = 'block';
-		  } else {
-			 service.style.display  = 'none';
-		  }
-	  }
-  })
+  // The custom-provider fields live in a container with class "custom"; they
+  // are shown only when the "Custom Dynamic DNS Provider" option is selected.
+  var service = document.querySelector(".custom");
+  if (service != null) {
+    if (method && method.value == 'CUSTOMDNS') {
+      service.style.display = 'grid';
+    } else {
+      service.style.display = 'none';
+    }
+  }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -48,12 +47,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function SelectInput_params() {
   var method = document.querySelector("#retrievemethod");
-  const types=['smeIF','smeCMD','web','router','if','ip','cmd','custom'];
+  const types=['smeIF','smeCMD','web','router','if','ip','cmdv4','custom'];
   types.forEach((type)=>{
 	  var service = document.querySelector(`.${type}`);
 	  if (service != null) {
 		  if (method.value == type) {
-			 service.style.display  = 'block';
+			 service.style.display  = 'grid';
 		  } else {
 			 service.style.display  = 'none';
 		  }

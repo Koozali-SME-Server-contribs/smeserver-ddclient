@@ -1,0 +1,262 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-manager Ddclient module\n"
+"POT-Creation-Date: 2026-12-12 10:01+0000\n"
+"PO-Revision-Date: 2026-12-12 10:01+0000\n"
+"Last-Translator: unassigned\n"
+"Language-Team: unassigned\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Save
+msgid "APPLY"
+msgstr ""
+
+#. %1 i-bay
+msgid "CONTENT"
+msgstr ""
+
+#. For the web site, you may choose your primary web site or any i-bay as the content.
+msgid "CONTENT_FIELD_DESCRIPTION"
+msgstr ""
+
+#. You can create a domain to use for the Dynamic DNS Service that you use and set or change the username and password
+msgid "CREATE_DESCRIPTION"
+msgstr ""
+
+#. Create a new publication virtual domain
+msgid "CREATE_TITLE"
+msgstr ""
+
+#. Current list of virtual domains
+msgid "CURRENT_LIST_OF_DOMAINS"
+msgstr ""
+
+#. Custom Dynamic DNS Provider
+msgid "CUSTOMDNS"
+msgstr ""
+
+#. Custom server Address
+msgid "CUSTOMDNS_LABEL"
+msgstr ""
+
+#. Error: unexpected or missing characters in custom server address field of domain  %1.  The server address should contain one or more letters, numbers, periods and minus signs.  Did not apply the change.
+msgid "CUSTOMDNS_VALIDATION_ERROR"
+msgstr ""
+
+#. You can use a custom dynamic dns provider if yours is not in the published list. Please fill the custom fields with the appropriate settings
+msgid "CUSTOM_DESCRIPTION"
+msgstr ""
+
+#. Custom ddclient Protocol
+msgid "CUSTOM_PROTOCOL_LABEL"
+msgstr ""
+
+#. Command to execute
+msgid "Command"
+msgstr ""
+
+#. Use this contrib when you have a sme server connected to a ISP service using a dynamic IP, and you wish to host multiple domains. ddclient is a client for updating dynamic DNS entries for domains hosted at different DNS providers. Configure your dynamic host domains via the ddclient server manager panel. ddclient can be used on servers configured in server gateway mode or in server only mode. See the SmeServer documentation at <a href=\"https://wiki.contribs.org/Ddclient\">https://wiki.contribs.org/Ddclient</a>
+msgid "DESCRIPTION"
+msgstr ""
+
+#. Domain description
+msgid "DESCRIPTION_LABEL"
+msgstr ""
+
+#. Error: unexpected or missing characters in domain description %1.  Did not create new domain.
+msgid "DOMAIN_DESCRIPTION_VALIDATION_ERROR"
+msgstr ""
+
+#. Error: domain %1 is already in use.  Did not create  new domain.
+msgid "DOMAIN_IN_USE_ERROR"
+msgstr ""
+
+#. Domain login must not be blank and only consist of letter, numbers, \".\" or \"@\"
+msgid "DOMAIN_LOGIN_VALIDATION_ERROR"
+msgstr ""
+
+#. Error: this domain:\"%1\" already exists. Please chose another.
+msgid "DOMAIN_NAME_ALREADY_EXIST"
+msgstr ""
+
+#. Domain Name
+msgid "DOMAIN_NAME_LABEL"
+msgstr ""
+
+#. Error: unexpected or missing characters in domain name %1.  The domain name should contain one or more letters, numbers, periods and minus signs.  Did not create new domain.
+msgid "DOMAIN_NAME_VALIDATION_ERROR"
+msgstr ""
+
+#. DOMAIN_PASSWORD_VALIDATION_ERROR
+msgid "DOMAIN_PASSWORD_VALIDATION_ERROR"
+msgstr ""
+
+#. Error: internal failure while removing publication of %1.
+msgid "ERROR_WHILE_REMOVING_DOMAIN"
+msgstr ""
+
+#. Virtual Domains for publication on the net:
+msgid "FORM_DESCRIPTION"
+msgstr ""
+
+#. Create, remove or change the publication of virtual domains
+msgid "FORM_TITLE"
+msgstr ""
+
+#. Here you can create any domain name to publish over the net:
+msgid "FREE_FORM_DESCRIPTION"
+msgstr ""
+
+#. Manual IP setting
+msgid "IP"
+msgstr ""
+
+#. IP from interface
+msgid "Interface"
+msgstr ""
+
+#. You can modify the Dynamic DNS Service that you use and change the username and password
+msgid "MODIFY_DESCRIPTION"
+msgstr ""
+
+#. Modify virtual domain
+msgid "MODIFY_TITLE"
+msgstr ""
+
+#. record MX
+msgid "MX"
+msgstr ""
+
+#. Login to publish
+msgid "NAME_LABEL"
+msgstr ""
+
+#. Error: %1 is not an existing domain.
+msgid "NONEXISTENT_DOMAIN_ERROR"
+msgstr ""
+
+#. There are no virtual domains in the system.
+msgid "NO_VIRTUAL_DOMAINS"
+msgstr ""
+
+#. Password to publish
+msgid "PASSWORD_LABEL"
+msgstr ""
+
+#. Primary Site
+msgid "PRIMARY_SITE"
+msgstr ""
+
+#. Publication
+msgid "PUBLICATION"
+msgstr ""
+
+#.  Parameters to control how the IP of your server is found:
+msgid "Params_for_IP_Retrieval"
+msgstr ""
+
+#. <p>You are about to remove the publication of domain %1 (%2) on %3.  \n</p>\n<p>\n<b>Are you sure you wish to remove this domain's publication ?</b>\n</p>\n
+msgid "REMOVE_DESCRIPTION"
+msgstr ""
+
+#. Remove publication of virtual domain
+msgid "REMOVE_TITLE"
+msgstr ""
+
+#. Error: domain %1 is reserved to provide a secured webserver for the virtual domain %2.  Did not create new domain.
+msgid "RESERVED_SECURE_DOMAIN_ERROR"
+msgstr ""
+
+#. Error: domain %1 is reserved to provide a secured webserver for your system domain name %2.  Did not create new domain.
+msgid "RESERVED_SECURE_SYSTEM_DOMAIN_ERROR"
+msgstr ""
+
+#. Command to execute to get IP
+msgid "RETRIEVE_CMD"
+msgstr ""
+
+#. Deamon update (seconds)
+msgid "RETRIEVE_DEAMONUPDATE"
+msgstr ""
+
+#. Local interface to get new IP
+msgid "RETRIEVE_IF"
+msgstr ""
+
+#. IP to manually force
+msgid "RETRIEVE_IP"
+msgstr ""
+
+#. Method to retrieve new IP:
+msgid "RETRIEVE_METHOD"
+msgstr ""
+
+#. SSL update
+msgid "RETRIEVE_SSL"
+msgstr ""
+
+#. Url for the external IP
+msgid "RETRIEVE_URLCHECKIP"
+msgstr ""
+
+#. Router login
+msgid "Router login"
+msgstr ""
+
+#. Router password
+msgid "Router password"
+msgstr ""
+
+#. Router type
+msgid "Router type"
+msgstr ""
+
+#. Router/Firewall
+msgid "Router/Firewall"
+msgstr ""
+
+#. Where to publish
+msgid "SERVERS_LABEL"
+msgstr ""
+
+#. SME configuration DB
+msgid "SME configuration DB"
+msgstr ""
+
+#. SME external interface
+msgid "SME external Interface"
+msgstr ""
+
+#. Successfully publication domain %1 on %2.
+msgid "SUCCESSFULLY_CREATED"
+msgstr ""
+
+#. Successfully deleted publication of %1 on %2.
+msgid "SUCCESSFULLY_DELETED"
+msgstr ""
+
+#. Successfully modified the publication %1 on %2.
+msgid "SUCCESSFULLY_MODIFIED"
+msgstr ""
+
+#. You have successfully modified the retrieve IP options.
+msgid "SUCCESSFULLY_MODIFIED_RETRIEVE_IP"
+msgstr ""
+
+#. Error: domain %1 is your system domain name.  You cannot have a virtual domain with the same name.  Did not create new domain.
+msgid "SYSTEM_DOMAIN_ERROR"
+msgstr ""
+
+#. Web service
+msgid "Web service"
+msgstr ""
+
+#. Dynamic Clients
+msgid "ddclient"
+msgstr ""
+
+#. Web query
+msgid "web"
+msgstr ""

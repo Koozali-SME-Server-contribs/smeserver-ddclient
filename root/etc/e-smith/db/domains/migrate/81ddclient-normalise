@@ -1,0 +1,73 @@
+{
+    # Normalise legacy/legacy-panel dns service names to ddclient protocol names.
+    #
+    # The legacy panel stored the service *name* (e.g. LOOPIA, CHANGEIP, DYNHOST)
+    # in the domain's 'dns' property. ddclient instead keys everything off its own
+    # protocol name (e.g. dyndns2, ovh, noip). The 20Declaration template used to
+    # map these legacy names to protocols/servers via hardcoded %DDNS / %DDSERV
+    # hashes. The legacy panel is no longer in use, so we migrate existing data
+    # into the protocol form and drop those hashes.
+    #
+    # For each legacy name we know the target protocol and the provider server.
+    # We store the protocol in 'dns' and the server in 'dynserver'. Where the
+    # server equals ddclient's built-in default for that protocol we skip storing
+    # 'dynserver' and let ddclient fill it in. The template reads 'dns' as the
+    # protocol and 'dynserver' (if present) as the server.
+
+    use esmith::DomainsDB;
+
+    # legacy service name (uppercase) => [ protocol, server ('' if default) ]
+    my %legacy = (
+        DYNDNS1    => [ 'dyndns2',  '' ],
+        DYNDNS2    => [ 'dyndns2',  '' ],
+        DYNDNS3    => [ 'dyndns2',  '' ],
+        ZONEDIT    => [ 'zoneedit1', 'dynamic.zoneedit.com' ],
+        EASYDNS    => [ 'easydns',  'members.easydns.com' ],
+        HAMMER     => [ 'hammernode1', 'dup.hn.org' ],
+        DSLREPORTS => [ 'dslreports1', 'members.dslreports.com' ],
+        EURODYNDNS => [ 'namecheap', 'eurodyndns.org' ],
+        DTDNS      => [ 'dtdns',    'www.dtdns.com' ],
+        LOOPIA     => [ 'dyndns2',  'dns.loopia.se' ],
+        DNSPARK    => [ 'dyndns2',  'www.dnspark.com' ],
+        DYNHOST    => [ 'dyndns2',  'www.ovh.com' ],
+        NOIP       => [ 'noip',     '' ],
+        CHANGEIP   => [ 'dyndns2',  'nic.changeip.com' ],
+        NAMECHEAP  => [ 'namecheap', '' ],
+        SPDNS      => [ 'dyndns2',  'update.spdyn.de' ],
+        OVH       => [ 'ovh',      '' ],
+    );
+
+    my $ddb = esmith::DomainsDB->open();
+
+    for my $domain ($ddb->get_all())
+    {
+        my $dns = $domain->prop('dns') || '';
+        next if $dns eq '';
+
+        my $uc = uc($dns);
+        next unless exists $legacy{$uc};
+
+        my ($protocol, $server) = @{$legacy{$uc}};
+
+        # Already migrated (canonical lowercase protocol name in place): nothing to
+        # do. Note this is an exact match, not a case-insensitive one: a legacy
+        # uppercase value such as 'OVH' must still be rewritten to 'ovh'.
+        next if $dns eq $protocol;
+
+        $domain->set_prop('dns', $protocol);
+        if ($server ne '')
+        {
+            $domain->set_prop('dynserver', $server);
+        }
+        else
+        {
+            # Default server: drop any stale value.
+            $domain->delete_prop('dynserver') if defined $domain->prop('dynserver');
+        }
+    }
+
+    # force a write by closing the db
+    undef $ddb;
+
+    1;
+}

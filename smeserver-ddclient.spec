@@ -3,8 +3,8 @@
 # Name: Stephen Noble
 
 %define name smeserver-ddclient
-%define version 11.0.0
-%define release 9
+%define version 11.1.0
+%define release 1
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,23 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Sat Dec 12 2026 Brian Read <brianr@koozali.org> 11.1.0-1.sme
+- Stop localizing ddclient protocol/provider names in SM2 panel: render them via a display-only protocol map instead of gettext (proper nouns, removed from .lex/.po), fixing broken label entries such as 1984 showing its URL [SME: 13907]
+- Fix cmd property name mismatch in SM2 panel [SME: 13907]
+- Fix duplicate custom domain detection [SME: 13907]
+- Anchor input validation regexes in SM2 controller [SME: 13907]
+- Fix SM2 domain-modify signalling wrong event, preventing ddclient.conf expansion [SME: 13907]
+- Rework 20Declaration dns mapping: read protocol from dns prop and server from dynserver prop; omit server= for protocols without an explicit server so ddclient uses its built-in default [SME: 13907]
+- Add 81ddclient-normalise migration to rewrite legacy panel dns service names to ddclient protocol names, storing the provider server in dynserver [SME: 13907]
+- Fix migration setting Content=Primary instead of wwwpublic so migrated domains are recognised as primary site [SME: 13907]
+- Reset per-request %ddc_datas state in SM2 main() so stale banners do not reappear in the persistent worker [SME: 13907]
+- Align systemd drop-in pid path with 10Headers config (ddclient.pid) [SME: 13907]
+- Fix SM2 domain-list localization key case (NO_VIRTUAL_DOMAINS) and malformed HTML [SME: 13907]
+- Remove dead do_delete_custom subroutine from SM2 controller [SME: 13907]
+- Re-enable custom DNS/protocol provider fields in SM2 create form and add CUSTOMDNS option [SME: 13907]
+- Remove stray </td> in SM2 custom-domain list template [SME: 13907]
+- Upgrade SM2 panels to current SM2 format: flatten intro paragraphs for browser flow, add TableSort to domain/custom lists, and refactor forms to the dnf-style fieldset/label/control grid [SME: 13907]
+
 * Fri Nov 07 2025 Brian Read <brianr@koozali.org> 11.0.0-9.sme
 - Make access to domain properties content more robust. [SME: 13276]
 - Finally Sort out permisssions on ddclient.conf [SME: 13276]

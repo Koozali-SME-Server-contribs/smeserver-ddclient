@@ -15,42 +15,11 @@
     #------------------------------------------------------------
 
 
-    my %DDNS = (
-    DYNDNS1=> dyndns2,
-    DYNDNS2=>dyndns2,
-    DYNDNS3=>dyndns2,
-    ZONEDIT=>zoneedit1,
-    EASYDNS=>easydns,
-    HAMMER=>hammernode1,
-    DSLREPORTS=>dslreports1,
-    EURODYNDNS=>namecheap,
-    DTDNS=>dtdns,
-    LOOPIA=>dyndns2,
-    DNSPARK=>dyndns2,
-    DYNHOST=>dyndns2,
-    NOIP=>noip,
-    CHANGEIP=>dyndns2,
-    NAMECHEAP=>namecheap,
-    SPDNS=>dyndns2,
-    );
-    my %DDSERV= (
-    DYNDNS1=> 'members.dyndns.org',
-    DYNDNS2=>'members.dyndns.org',
-    DYNDNS3=>'members.dyndns.org',
-    ZONEDIT=>'dynamic.zoneedit.com',
-    EASYDNS=>'members.easydns.com',
-    HAMMER=>'dup.hn.org',
-    DSLREPORTS=>'members.dslreports.com',
-    EURODYNDNS=>'eurodyndns.org',
-    DTDNS=>'www.dtdns.com',
-    LOOPIA=>'dns.loopia.se',
-    DNSPARK=>'www.dnspark.com',
-    DYNHOST=>'www.ovh.com',
-    NOIP=>'dynupdate.no-ip.com',
-    CHANGEIP=>'nic.changeip.com',
-    NAMECHEAP=>'dynamicdns.park-your-domain.com',
-    SPDNS=>'update.spdyn.de',
-    );
+    # 'dns' holds the ddclient protocol name (written by the SM2 panel, or
+    # normalised by the 81ddclient-normalise migration). 'CUSTOMDNS' is handled
+    # separately below. The server is read from the 'dynserver' property when
+    # set; otherwise it is omitted and ddclient falls back to its built-in
+    # default server for the protocol.
 
     for my $edom ( $ddb->domains , $edb->get_all_by_prop(type=>'ddhost') )
     {
@@ -58,16 +27,23 @@
 
 		my $dns      = $edom->prop('dns') || '';
 		next if ($dns eq '');
-		
-		$dns =~ tr/a-z/A-Z/;
+
+		my $dns_uc = uc($dns);
 		my $login    = $edom->prop('login');
 		my $password = $edom->prop('password');
 		my $customdns = $edom->prop('customdns') || '';
 		my $customprotocol = $edom->prop('customprotocol') || '';
+		my $dynserver = $edom->prop('dynserver') || '';
 
-		my $pubserv="";
-		$pubserv= $DDSERV{$dns} if exists $DDSERV{$dns}; #not needed for v3.11.1 => yes it is
-		$pubserv= $customdns if( $dns eq 'CUSTOMDNS' ); 
+		my $pubserv = $dynserver;
+		my $protocol = $dns;
+
+		if ( $dns_uc eq 'CUSTOMDNS' ) {
+		    # Custom provider: the panel supplies both server and protocol
+		    $pubserv  = $customdns;
+		    $protocol = $customprotocol if $customprotocol ne '';
+		}
+
 		# Not sure if wee need these either!
 		my $static=$edom->prop('static') || '';
 		my $custom=$edom->prop('custom') || '';
@@ -75,8 +51,6 @@
 		my $backupmx=$edom->prop('backupmx') || '';
 
 		my $mx=$edom->prop('mx') || '';
-		my $protocol=$dns;
-		$protocol = $DDNS{$dns} if  exists $DDNS{$dns};
 		my $explain='## '.$edom->prop('dns').' dynamic address';
 		
 		if($dns ne '')
@@ -84,7 +58,7 @@
 		    $OUT .="##\n";
 		    $OUT .=$explain."\n";
 		    $OUT .="##\n";
-		    $OUT .="server=".$pubserv.", \\\n"; # not needed for v3.11.1; is needed
+		    $OUT .="server=".$pubserv.", \\\n" if $pubserv ne '';
 		    $OUT .="protocol=".$protocol.", \\\n";
 		    #if( $dns eq 'DTDNS' ) {
 			#$OUT .="client=ddclient, \\\n";
@@ -112,7 +86,7 @@
 		    
 		    $OUT .="login=".$login.", \\\n";
 		    $OUT .="password=".$password." \\\n";
-		    $OUT .= ( $dns ne 'NAMECHEAP' )? $edom->key."\n" : "@.".$edom->key()."\n";
+		    $OUT .= ( $dns_uc ne 'NAMECHEAP' )? $edom->key."\n" : "@.".$edom->key()."\n";
 		    $OUT .="##\n";
 		    $OUT .="##\n";
                     $OUT .="\n";

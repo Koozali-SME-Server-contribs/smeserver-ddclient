@@ -7,7 +7,7 @@
 #$quiet   = (($ddclient{'quiet'}   eq 'enabled') ? "quiet"   : "noquiet");
 #$syslog  = (($ddclient{'syslog'}  eq "enabled") ? "syslog"  : "nosyslog");
 $OUT= "/usr/bin/systemctl reload-or-restart ddclient" if  ( ($ddclient{status}||"disabled") eq "enabled" );
-#$OUT .= "\/usr\/sbin\/ddclient -file \/etc\/ddclient\/ddclient.conf -$debug -$verbose -$quiet -$syslog -pid \/var\/run\/ddclient\/ddclient.pid";
+#$OUT .= "\/usr\/sbin\/ddclient -file \/etc\/ddclient\/ddclient.conf -$debug -$verbose -$quiet -$syslog -pid \/var\/run\/ddclient.pid";
 $OUT .= "\n";
 }
 

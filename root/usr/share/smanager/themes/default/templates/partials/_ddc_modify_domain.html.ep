@@ -1,73 +1,90 @@
 <div id='modifydomain'>
-     <h2>
-     %= l 'MODIFY_DESCRIPTION'
-     </h2><br>
+    <h2>
+    %= l 'MODIFY_DESCRIPTION'
+    </h2>
+
     % my $btn = l('APPLY');
     %= form_for '/ddclient8' => (method => 'POST') => begin
-		<span class=label>
-			%=l 'DOMAIN_NAME_LABEL'
-		</span><span class=data>
-	        %= hidden_field domainName => $ddc_datas->{"Domain_details"}->{"Domain"}
-			%= $ddc_datas->{"Domain_details"}->{"Domain"}
-		</span><br><br>
-		
-		<span class=label>
-			%=l 'DESCRIPTION_LABEL'
-		</span><span class=data>
-			%= $ddc_datas->{"Domain_details"}->{"Description"}
-		</span><br><br>
-		
-		% if ($ddc_datas->{"Domain_details"}->{"Content"} ne ""){
-		<span class=label>
-			%= $ddc_datas->{"Domain_details"}->{"Content"}
-		</span><span class=data>
-			%= $ddc_datas->{"Domain_details"}->{"Content"}
-		</span><br><br>
-		% }
-		
-		<span class=label>
-			%=l 'SERVERS_LABEL'
-		</span><span class=data>
-		    % param dns=>$ddc_datas->{"Domain_details"}->{"dns"};
-			%=select_field dns=>$dnslabels,id=>"dns",class=>'selectinputcustom'
-		</span><br>
 
-        %# Dependant on the custom choice from above       
-		<div class=custom>
-		<span class=label custom>
-			%=l 'CUSTOMDNS_LABEL'
-		</span><span class=data custom>
-		    % param customdns=>$ddc_datas->{"Domain_details"}->{"customdns"};
-			%=text_field  'customdns'
-		</span><br>
-		<span class=label custom>
-			%=l 'CUSTOM_PROTOCOL_LABEL'
-		</span><span class=data custom>
-		    % param customprotocol=>$ddc_datas->{"Domain_details"}->{"customprotocol"};
-			%=text_field  'customprotocol'
-		</span><br>
-		</div>
+    <fieldset class="ddclient-config">
+      <legend><%= l('MODIFY_DESCRIPTION') %></legend>
 
-		<span class=label>
-			%=l 'NAME_LABEL'
-		</span><span class=data>
-		    % param login=>$ddc_datas->{"Domain_details"}->{"login"};
-			%=text_field  'login'
-		</span><br>
-		<span class=label>
-			%=l 'PASSWORD_LABEL'
-		</span><span class=data>
-		    % param password=>$ddc_datas->{"Domain_details"}->{"password"};
-			%=password_field 'password',id=>"ddcPass",value=>$ddc_datas->{"Domain_details"}->{"password"}, class=>'sme-password'
-		</span><br>
-		<span class=label>
-			%=l 'MX'
-		</span><span class=data>
-		    % param mx=>$ddc_datas->{"Domain_details"}->{"mx"};
-			%=text_field 'mx'
-		</span><br>	
-		%= hidden_field trt=>"MOD"
-		%= hidden_field Route=>$c->current_route
-		%= submit_button "$btn", class => 'action'
-	% end    
+      <div class="ddclient-static">
+        <span class="ddclient-label"><%= l('DOMAIN_NAME_LABEL') %></span>
+        <span class="ddclient-value">
+          %= hidden_field domainName => $ddc_datas->{"Domain_details"}->{"Domain"}
+          %= $ddc_datas->{"Domain_details"}->{"Domain"}
+        </span>
+      </div>
+
+      <div class="ddclient-static">
+        <span class="ddclient-label"><%= l('DESCRIPTION_LABEL') %></span>
+        <span class="ddclient-value">
+          %= $ddc_datas->{"Domain_details"}->{"Description"}
+        </span>
+      </div>
+
+      % if ($ddc_datas->{"Domain_details"}->{"Content"} ne ""){
+      <div class="ddclient-static">
+        <span class="ddclient-label"><%= $ddc_datas->{"Domain_details"}->{"Content"} %></span>
+        <span class="ddclient-value">
+          %= $ddc_datas->{"Domain_details"}->{"Content"}
+        </span>
+      </div>
+      % }
+
+      <div class="ddclient-field">
+        <label for="dns"><%= l('SERVERS_LABEL') %></label>
+        <div class="ddclient-field-control">
+          % param dns=>$ddc_datas->{"Domain_details"}->{"dns"};
+          %= select_field dns => $dnslabels, id => "dns", class => 'selectinputcustom'
+        </div>
+      </div>
+
+      %# Dependant on the custom choice from above
+      <div class="ddclient-field-group custom">
+        <label for="customdns"><%= l('CUSTOMDNS_LABEL') %></label>
+        <div class="ddclient-field-control">
+          % param customdns=>$ddc_datas->{"Domain_details"}->{"customdns"};
+          %= text_field 'customdns', id => "customdns"
+        </div>
+
+        <label for="customprotocol"><%= l('CUSTOM_PROTOCOL_LABEL') %></label>
+        <div class="ddclient-field-control">
+          % param customprotocol=>$ddc_datas->{"Domain_details"}->{"customprotocol"};
+          %= text_field 'customprotocol', id => "customprotocol"
+        </div>
+      </div>
+
+      <div class="ddclient-field">
+        <label for="login"><%= l('NAME_LABEL') %></label>
+        <div class="ddclient-field-control">
+          % param login=>$ddc_datas->{"Domain_details"}->{"login"};
+          %= text_field 'login', id => "login"
+        </div>
+      </div>
+
+      <div class="ddclient-field">
+        <label for="password"><%= l('PASSWORD_LABEL') %></label>
+        <div class="ddclient-field-control">
+          % param password=>$ddc_datas->{"Domain_details"}->{"password"};
+          %= password_field 'password', id => "ddcPass", value => $ddc_datas->{"Domain_details"}->{"password"}, class => 'sme-password'
+        </div>
+      </div>
+
+      <div class="ddclient-field">
+        <label for="mx"><%= l('MX') %></label>
+        <div class="ddclient-field-control">
+          % param mx=>$ddc_datas->{"Domain_details"}->{"mx"};
+          %= text_field 'mx', id => "mx"
+        </div>
+      </div>
+
+      <div class="ddclient-actions">
+        %= hidden_field trt=>"MOD"
+        %= hidden_field Route=>$c->current_route
+        %= submit_button "$btn", class => 'action'
+      </div>
+    </fieldset>
+    % end
 </div>
