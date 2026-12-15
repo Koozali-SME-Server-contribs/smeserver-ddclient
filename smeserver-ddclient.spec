@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.1.0
-%define release 4
+%define release 5
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,9 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Tue Dec 15 2026 Brian Read <brianr@koozali.org> 11.1.0-5.sme
+- Fix error from datatable on domain tables about column 5  [SME: 13917]
+
 * Mon Dec 14 2026 Brian Read <brianr@koozali.org> 11.1.0-4.sme
 - Fix generated /etc/ddclient/ddclient.conf ownership to ddclient:ddclient (templates.metadata UID + genfilelist attr, PERMS unchanged 0640) [SME: 13907]
 - Signal smeserver-ddclient-update in %post (guarded) so template expansion, including ddclient.conf ownership, happens on install/upgrade instead of requiring a manual signal-event [SME: 13907]

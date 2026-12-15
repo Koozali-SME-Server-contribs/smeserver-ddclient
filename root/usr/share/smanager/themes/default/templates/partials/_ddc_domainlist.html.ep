@@ -25,8 +25,11 @@
           <th class='sme-border'>
             %= l 'PUBLICATION'
           </th>
-          <th class='sme-border' colspan=2>
+          <th class='sme-border'>
             %= l 'ACTION'
+          </th>
+          <th class='sme-border'>
+            %= ''
           </th>
         </tr>
       </thead>
@@ -40,11 +43,13 @@
           <td class='sme-border'>
             <a href="/smanager/ddclient1?trt=MOD&Domain=<%= $Domain->{"Domain"}%>"><%= l 'MODIFY' %></a>
           </td>
-          % if ($Domain->{"Publication"} ne ""){
           <td class='sme-border'>
-            <a href="/smanager/ddclient1?trt=DEL&Domain=<%= $Domain->{"Domain"}%>"><%= l 'REMOVE' %></a>
+			% if ($Domain->{"Publication"} ne ""){
+				<a href="/smanager/ddclient1?trt=DEL&Domain=<%= $Domain->{"Domain"}%>"><%= l 'REMOVE' %></a>
+			% } else {
+				<span>&nbsp;</span>
+			% }
           </td>
-          % }
         </tr>
         % }
       </tbody>
