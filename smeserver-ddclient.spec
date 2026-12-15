@@ -4,7 +4,7 @@
 
 %define name smeserver-ddclient
 %define version 11.1.0
-%define release 3
+%define release 4
 
 Summary: ddclient panel for SME Server
 Name: %{name}
@@ -25,6 +25,10 @@ Requires: smeserver-formmagick
 AutoReqProv: no
 
 %changelog
+* Mon Dec 14 2026 Brian Read <brianr@koozali.org> 11.1.0-4.sme
+- Fix generated /etc/ddclient/ddclient.conf ownership to ddclient:ddclient (templates.metadata UID + genfilelist attr, PERMS unchanged 0640) [SME: 13907]
+- Signal smeserver-ddclient-update in %post (guarded) so template expansion, including ddclient.conf ownership, happens on install/upgrade instead of requiring a manual signal-event [SME: 13907]
+
 * Mon Dec 14 2026 Brian Read <brianr@koozali.org> 11.1.0-3.sme
 - Use /run/ddclient/ddclient.pid (not /var/run/...) in ip-up template; require ddclient >= 4.0.0-4 [SME: 13907]
 
@@ -378,7 +382,7 @@ touch $RPM_BUILD_ROOT/etc/ddclient/ddclient.conf
 rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
  --dir /etc/ddclient/  'attr(0750,root,ddclient)' \
- --file /etc/ddclient/ddclient.conf  'attr(0640,root,ddclient)' \
+ --file /etc/ddclient/ddclient.conf  'attr(0640,ddclient,ddclient)' \
 > %{name}-%{version}-filelist
 echo "%doc COPYING"  >> %{name}-%{version}-filelist 
 
@@ -386,10 +390,13 @@ echo "%doc COPYING"  >> %{name}-%{version}-filelist
 rm -rf $RPM_BUILD_ROOT
 
 %post
-#systemctl enable ddclient
-#systemctl start ddclient
-#/sbin/e-smith/signal-event smanager-refresh
-#systemctl restart smanager
+# Expand templates (incl. /etc/ddclient/ddclient.conf ownership) and restart
+# the service on install/upgrade, instead of leaving a manual
+# 'signal-event smeserver-ddclient-update' to the administrator. Guarded so
+# installs where the event/system is unavailable cannot fail.
+if [ -x /sbin/e-smith/signal-event ] && [ -d /etc/e-smith/events/smeserver-ddclient-update ]; then
+    /sbin/e-smith/signal-event smeserver-ddclient-update || :
+fi
 
 true
 

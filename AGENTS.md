@@ -128,7 +128,7 @@ There is **no test suite**. Validation is manual: inspect generated `ddclient.co
   comments around subroutine groups.
 - SM2 templates: Mojolicious `.ep` syntax, partials under `partials/_ddc_*`.
 - Keep the spec's `%install` section's `genfilelist` attribute overrides
-  (`/etc/ddclient/ddclient.conf` is `0640 root ddclient`, matching
+  (`/etc/ddclient/ddclient.conf` is `0640 ddclient ddclient`, matching
   `templates.metadata`) consistent with any permission changes. The
   `/var/cache/ddclient` cache dir/file are owned by the `ddclient` RPM —
   do not re-declare them here.
@@ -141,5 +141,7 @@ There is **no test suite**. Validation is manual: inspect generated `ddclient.co
 - Changes that alter generated system config (e.g. `ddclient.conf` layout) can
   break existing installs — update the `%changelog` note accordingly and consider
   the `migrate` path.
-- The `%post` section is intentionally mostly commented out; an update event
-  (`smeserver-ddclient-update`) handles refresh.
+- `%post` signals `smeserver-ddclient-update` (guarded by event-dir check +
+  `|| :`) so install/upgrade expands templates and restarts ddclient without
+  a manual `signal-event`; the earlier commented-out `%post` relied on the
+  administrator signalling it.
